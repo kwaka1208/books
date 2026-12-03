@@ -2,9 +2,11 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// 公開先が決まったら site（と必要なら base）を設定する
+// GitHub Pages（プロジェクトページ）で公開する
+// 独自ドメインに切り替えるときは site を変更し、base を削除して public/CNAME を置く
 export default defineConfig({
-  // site: 'https://example.com',
+  site: 'https://kwaka1208.github.io',
+  base: '/react-2048-tutorial',
   integrations: [
     starlight({
       title: '「2048」ゲーム開発ではじめる React.js + TypeScript',

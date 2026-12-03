@@ -38,4 +38,8 @@ node scripts/convert-from-zenn.mjs <zennリポジトリ>/books/react-2048-tutori
 
 ## 公開
 
-公開先が決まったら `astro.config.mjs` の `site`（GitHub Pagesのプロジェクトページなら `base` も）を設定してください。
+`main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）でビルドされ、GitHub Pages に公開されます。
+
+https://kwaka1208.github.io/react-2048-tutorial/
+
+サイト内リンクを手で書くときは `/react-2048-tutorial/` から始めてください（`astro.config.mjs` の `base`）。
