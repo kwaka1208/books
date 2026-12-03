@@ -1,7 +1,7 @@
 ---
 // CSSで描く本の表紙。文言と色は src/data/covers.ts で管理する
 // 大きさは置き場所の幅に合わせて変わる（文字サイズは cqi = 表紙の幅に対する割合）
-import { COVERS } from '@/data/covers';
+import { COVERS, PALETTES } from '@/data/covers';
 
 interface Props {
   slug: string;
@@ -20,9 +20,14 @@ const parse = (line: string) =>
     .map((part) =>
       part.startsWith('{') ? { text: part.slice(1, -1), accent: true } : { text: part, accent: false },
     );
+const palette = PALETTES[cover.color];
 ---
 
-<div class:list={['cover', `color-${cover.color}`, className]} aria-hidden="true">
+<div
+  class:list={['cover', className]}
+  style={`--bg: ${palette.bg}; --shape: ${palette.shape}; --accent: ${palette.accent};`}
+  aria-hidden="true"
+>
   <div class="inner">
     <span class="shape"></span>
     <p class="label">{cover.label}</p>
@@ -41,17 +46,6 @@ const parse = (line: string) =>
 </div>
 
 <style>
-  /* 色の組み合わせ: 背景 / 図形 / アクセント（背景の上で読める濃さ） */
-  .color-sky { --bg: #e3effc; --shape: #c4dcf6; --accent: #1d5fae; }
-  .color-lavender { --bg: #ece7f8; --shape: #d6ccf0; --accent: #5a3ea8; }
-  .color-peach { --bg: #fde8db; --shape: #f8cdb3; --accent: #ad4319; }
-  .color-mint { --bg: #e0f2e7; --shape: #bfe3cc; --accent: #1b7342; }
-  .color-sand { --bg: #f1ece1; --shape: #e0d5bf; --accent: #74561b; }
-  .color-lemon { --bg: #fbf3d0; --shape: #f2e39f; --accent: #7f5c00; }
-  .color-lime { --bg: #ebf4d9; --shape: #d3e7ae; --accent: #47720f; }
-  .color-aqua { --bg: #dcf2f2; --shape: #b3e2e1; --accent: #0d6a6d; }
-  .color-rose { --bg: #fce4ea; --shape: #f5c4d1; --accent: #ab2a50; }
-
   .cover {
     --ink: #202f55;
 

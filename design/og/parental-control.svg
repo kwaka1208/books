@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fce4ea"/>
+  <g font-family="'Hiragino Sans', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif" fill="#202f55">
+  <circle cx="1060" cy="500" r="300" fill="#f5c4d1"/>
+  <text x="80" y="104" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="600" letter-spacing="2.9">DIGITAL IN DAILY LIFE</text>
+  <text x="80" y="232" font-size="36" font-weight="700">スマホ・PC・ゲーム機対応</text>
+  <text x="80" y="336" font-size="76" font-weight="800" letter-spacing="1"><tspan fill="#ab2a50">子ども</tspan>のための</text>
+  <text x="80" y="434" font-size="76" font-weight="800" letter-spacing="1">デジタル安全設定</text>
+  <rect x="80" y="504" width="212" height="5" fill="#ab2a50"/>
+  <text x="80" y="550" font-size="28" font-weight="700" letter-spacing="0.5">crossroads inc.</text>
+  <text x="1120" y="550" text-anchor="end" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="600" letter-spacing="1">books.crssrds.jp</text>
+  </g>
+</svg>

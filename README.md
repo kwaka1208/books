@@ -36,7 +36,9 @@ scripts/convert-from-zenn.mjs  # Zenn の原稿から変換するスクリプト
 src/content/docs/index.mdx     # トップページ（本の一覧）
 src/content/docs/<本>/         # 各本（index.mdx が表紙ページ、*.md が各章）
 src/data/books.json            # 本の一覧（変換スクリプトが生成。サイドバーとトップページが参照）
-src/data/covers.ts             # 表紙の文言と色（手で編集する）
+src/data/covers.ts             # 表紙の文言と色（手で編集する。OGP画像も参照する）
+scripts/build-og.mjs           # OGP画像を作るスクリプト（design/og/ に SVG、public/og/ に PNG）
+src/routeData.ts               # ページごとの OGP 画像の設定
 src/data/categories.ts         # トップページのカテゴリー（手で編集する）
 src/styles/custom.css          # 文字サイズの段階など、サイト全体のスタイル
 src/assets/images/             # 本文の画像（変換スクリプトがコピー）
@@ -49,8 +51,28 @@ src/components/                # 表紙（CoverArt）・表紙ページ・本の
 
 表紙は画像ではなく CSS で描いています（`src/components/CoverArt.astro`）。
 文言と色は `src/data/covers.ts` で本ごとに設定します。タイトルの `{ }` で囲んだ部分がアクセントカラーになります。
-色は `sky` `lavender` `peach` `mint` `sand` `lemon` `lime` `aqua` `rose` から選びます（パステルの背景・円・アクセントの組み合わせは `CoverArt.astro` で定義）。
+色は `sky` `lavender` `peach` `mint` `sand` `lemon` `lime` `aqua` `rose` から選びます（パステルの背景・円・アクセントの組み合わせも `covers.ts` の `PALETTES` で定義）。
 本を追加したときは、ここにも表紙の文言を追加してください（ないとビルドエラーになります）。
+
+## OGP画像
+
+SNS でシェアされたときの画像（1200×630）も、表紙と同じデザインで作っています。
+
+- 本の表紙・各章のページ: `public/og/<本>.png`（その本の表紙の文言と色）
+- トップページなど: `public/og/site.png`
+
+`covers.ts` の文言や色を変えたとき、本を追加したときは、次のコマンドで作り直してください。
+
+```bash
+node scripts/build-og.mjs
+```
+
+元データの SVG を `design/og/` に書き出し、そこから PNG を `public/og/` に書き出します（PNG は直接編集しません）。
+書体は Hiragino Sans（macOS）または Noto Sans CJK JP を使うので、どちらかが入った環境で実行してください。
+ページへの設定（`og:image` など）は `src/routeData.ts` で行っています。
+SNS は画像をキャッシュするため、差し替えてもしばらく古い画像が表示されることがあります。
+
+ファビコン（`public/favicon.svg`）も表紙に合わせたパステル調（`sky` の色）です。
 
 ## カテゴリー
 

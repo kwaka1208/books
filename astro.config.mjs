@@ -14,6 +14,8 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: '日本語', lang: 'ja' } },
       customCss: ['./src/styles/custom.css'],
+      // ページごとに OGP 画像を設定する
+      routeMiddleware: './src/routeData.ts',
       // 左メニューは読んでいる本の目次だけにする
       components: { Sidebar: './src/components/Sidebar.astro' },
       plugins: [
