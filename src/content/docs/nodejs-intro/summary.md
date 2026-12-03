@@ -1,5 +1,6 @@
 ---
 title: "まとめとこれからの学び"
+description: "『ゼロから始めるNode.js入門』のまとめです。Node.jsのインストール、npm、httpモジュールとExpressによるWebサーバー、TypeScript、SQLite3によるデータベース連携など、この本で学んだことを振り返ります。"
 sidebar:
   order: 9
 next: false

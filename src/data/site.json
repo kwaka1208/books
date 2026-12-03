@@ -1,0 +1,9 @@
+{
+  "title": "crossroads books",
+  "url": "https://books.crssrds.jp",
+  "description": "日常生活からソフトウェア開発まで、デジタルに関する入門書を無料で公開しているサイトです。React、Astro、Git、Node.js、Python、ペアレンタルコントロールなどを、はじめての人にもわかるように段階的に解説します。",
+  "publisher": {
+    "name": "crossroads inc.",
+    "url": "https://crssrds.jp/"
+  }
+}

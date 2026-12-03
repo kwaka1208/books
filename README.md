@@ -33,10 +33,14 @@ npm run preview  # ビルド結果を確認
 ```
 src/content/docs/index.mdx     # トップページ（本の一覧）
 src/content/docs/<本>/         # 各本（index.mdx が表紙ページ、*.md が各章）
+src/data/site.json             # サイト名・URL・説明文・運営者（astro.config.mjs と SEO の設定が参照）
 src/data/books.json            # 本の一覧と並び順（サイドバーとトップページが参照）
 src/data/covers.ts             # 表紙の文言と色（手で編集する。OGP画像も参照する）
 scripts/build-og.mjs           # OGP画像を作るスクリプト（design/og/ に SVG、public/og/ に PNG）
-src/routeData.ts               # ページごとの OGP 画像の設定
+src/routeData.ts               # ページごとの <title>・説明文・OGP 画像・構造化データの設定
+src/utils/seo.ts               # 説明文の自動生成・構造化データ（JSON-LD）・章の一覧
+src/pages/llms.txt.ts          # AI 向けの目次 /llms.txt と、本文をまとめた /llms-full.txt
+public/robots.txt              # クローラー向けの設定（サイトマップの場所）
 src/data/categories.ts         # トップページのカテゴリー（手で編集する）
 src/styles/custom.css          # 文字サイズの段階など、サイト全体のスタイル
 src/assets/images/             # 本文の画像（章から相対パスで参照する）
@@ -50,10 +54,36 @@ src/components/                # 表紙（CoverArt）・表紙ページ・本の
 1. `src/content/docs/<本>/` を作り、表紙ページ `index.mdx` と各章の `.md` を置く（既存の本を参考に）
    - 章の並び順はフロントマターの `sidebar.order` で決まる（表紙ページは `0`）
    - 表紙ページの `<BookCover slug="<本>" start="<最初の章>" />` で、表紙と「読みはじめる」ボタンを表示する
-2. `src/data/books.json` に本の情報（`slug` `title` `summary` `topics` `chapters`＝章の数）を追加する
+2. `src/data/books.json` に本の情報（`slug` `title` `summary` `topics` `chapters`＝章の数）を追加する（`summary` は検索結果に出る説明文にもなる）
 3. `src/data/covers.ts` に表紙の文言と色を追加する
 4. `src/data/categories.ts` のどれかのカテゴリーにスラッグを追加する
 5. `node scripts/build-og.mjs` で OGP 画像を作る
+
+## SEO・AI 向けの設定
+
+検索エンジンと AI（ChatGPT・Claude・Perplexity などの検索や回答）に内容が正しく伝わるよう、次の設定をしています。設定は `src/routeData.ts` と `src/utils/seo.ts` にまとめています。
+
+| 項目 | 内容 |
+|---|---|
+| `<title>` | トップはサイト名、表紙は「本のタイトル \| crossroads books」、章は「章のタイトル \| 本のタイトル \| crossroads books」 |
+| 説明文（meta description） | トップは `site.json` の `description`、表紙は `books.json` の `summary`、章はフロントマターの `description` |
+| 構造化データ（JSON-LD） | 運営者（Organization）・サイト（WebSite）・本（Book と章の一覧）・章（Article）・パンくずリスト |
+| サイトマップ | Starlight が `/sitemap-index.xml` を自動で作る |
+| `robots.txt` | すべてのクローラーに公開し、サイトマップの場所を伝える |
+| `/llms.txt` | AI 向けの目次。本と章のタイトル・URL・説明文を並べる |
+| `/llms-full.txt` | すべての本の本文を Markdown のまま 1 つにまとめたもの |
+
+章の説明文は、フロントマターに `description` がなければ本文の最初の段落から自動で作ります（120字まで）。
+最初の段落が「次のコマンドを入力してください」のような手順だけの章は、説明文として読めるものを `description` に書いてください。
+
+```yaml
+---
+title: "画面に四角を描いてみよう"
+description: "pygameで最初のプログラムを書き、ウィンドウを開いて画面に四角形を描きます。"
+---
+```
+
+本の表紙ページ（`index.mdx`）には `description` を書きません。`books.json` の `summary` が使われます。
 
 ## 表紙
 
@@ -97,5 +127,5 @@ SNS は画像をキャッシュするため、差し替えてもしばらく古�
 `main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）でビルドされ、GitHub Pages に公開されます。
 独自ドメイン `books.crssrds.jp` はリポジトリの Settings → Pages の Custom domain で設定しています。
 GitHub Actions で公開しているため、`CNAME` ファイルは使いません（置いても無視されます）。
-ドメインを変えるときは、Settings の Custom domain と `astro.config.mjs` の `site` を合わせて変更してください。
+ドメインを変えるときは、Settings の Custom domain と `src/data/site.json` の `url`、`public/robots.txt` の `Sitemap` を合わせて変更してください。
 DNS では `books.crssrds.jp` を `kwaka1208.github.io` への CNAME レコードにしています。

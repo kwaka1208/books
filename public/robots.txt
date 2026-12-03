@@ -1,0 +1,5 @@
+# 検索エンジンや AI を含め、すべてのクローラーに公開しています
+User-agent: *
+Allow: /
+
+Sitemap: https://books.crssrds.jp/sitemap-index.xml

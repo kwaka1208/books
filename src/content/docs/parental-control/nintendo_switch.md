@@ -1,5 +1,6 @@
 ---
 title: "ニンテンドースイッチ"
+description: "ニンテンドースイッチ（Nintendo Switch / Switch 2）のペアレンタルコントロール「みまもり設定」の使い方を解説します。遊ぶ時間や年齢に合わないソフト、購入、SNSへの投稿などを制限できます。"
 sidebar:
   order: 2
 ---

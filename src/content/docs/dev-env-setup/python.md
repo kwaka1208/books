@@ -1,5 +1,6 @@
 ---
 title: "Python のインストール"
+description: "Windows・WSL / Linux・macOSのそれぞれで、Pythonをインストールしてバージョンを確認する方法を解説します。"
 sidebar:
   order: 8
 ---

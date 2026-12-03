@@ -1,5 +1,6 @@
 ---
 title: "開発環境とプロジェクトの作成"
+description: "Astroでサイトを作るための準備の章です。Node.jsのバージョンを確認し、npm create astro でプロジェクトを作成して、開発サーバーでページを表示するところまで進めます。"
 sidebar:
   order: 2
 ---

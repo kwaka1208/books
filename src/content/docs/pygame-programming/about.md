@@ -1,5 +1,6 @@
 ---
 title: "このBookについて"
+description: "pygameを使ってPythonでゲームを作る入門書の、はじめの章です。開発環境（Visual Studio Code）の前提と、pygameの公式ドキュメントや参考になる記事・動画を紹介します。"
 sidebar:
   order: 1
 ---

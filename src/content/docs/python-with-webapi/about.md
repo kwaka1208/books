@@ -1,5 +1,6 @@
 ---
 title: "このBookについて"
+description: "EduBlocksを使ってPythonでWebAPIを利用する入門書の、はじめの章です。インターネットからデータを取得する、JSONから必要なデータを取り出す、実行中にデータを入力する、の3つができるようになることを目指します。"
 sidebar:
   order: 1
 ---

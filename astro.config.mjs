@@ -3,14 +3,15 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
+import site from './src/data/site.json' with { type: 'json' };
 
 // GitHub Pages に独自ドメインで公開する（ドメインは Settings → Pages の Custom domain で設定）
 export default defineConfig({
-  site: 'https://books.crssrds.jp',
+  site: site.url,
   integrations: [
     starlight({
-      title: 'crossroads books',
-      description: 'プログラミング・ITの入門書をまとめたサイトです。',
+      title: site.title,
+      description: site.description,
       defaultLocale: 'root',
       locales: { root: { label: '日本語', lang: 'ja' } },
       customCss: ['./src/styles/custom.css'],

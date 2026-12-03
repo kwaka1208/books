@@ -1,5 +1,6 @@
 ---
 title: "開発環境とプロジェクトの作成"
+description: "Reactで2048を作るための準備の章です。Node.jsのバージョンを確認し、ViteでTypeScript対応のReactプロジェクトを作成して、開発サーバーを起動するところまで進めます。"
 sidebar:
   order: 2
 ---

@@ -40,7 +40,7 @@
   {
     "slug": "nodejs-intro",
     "title": "ゼロから始めるNode.js入門",
-    "summary": "JavaScriptを使ってサーバーサイド開発を始めてみよう！Node.jsの基本から、簡単なWebサーバーの作成までを丁寧に解説します。",
+    "summary": "JavaScriptでサーバーサイド開発を始めるためのNode.js入門書です。インストールと最初のプログラムから、npm、Webサーバーの作成、Express、TypeScript、データベース連携までを順に解説します。",
     "topics": [
       "nodejs",
       "javascript",
@@ -75,7 +75,7 @@
   {
     "slug": "pygame-programming",
     "title": "pygameでゲームを作ろう",
-    "summary": "pygameを使ったPythonプログラミング入門です",
+    "summary": "Pythonのゲーム用ライブラリ「pygame」で、シューティングゲームを1本作りながらプログラミングを学ぶ入門書です。四角を描くところから始めて、キャラクターの移動、弾の発射、当たり判定、スコアとHP、BGM、クラスを使った設計までを段階的に解説します。",
     "topics": [
       "python",
       "pygame"
@@ -85,7 +85,7 @@
   {
     "slug": "python-with-webapi",
     "title": "PythonでWebAPIを使ってみよう",
-    "summary": "WebAPIを使ったPythonプログラミング入門です",
+    "summary": "郵便番号から住所を調べるプログラムを作りながら、PythonでWebAPIを使う方法を学ぶ入門書です。ブロックを組み合わせてPythonを書けるEduBlocksを使い、WebAPIの呼び出し方と、JSONデータの読み方・取り出し方を解説します。",
     "topics": [
       "python",
       "webapi",
@@ -96,7 +96,7 @@
   {
     "slug": "parental-control",
     "title": "子どものためのデジタル安全設定",
-    "summary": "各家庭で子どもたちがデジタル機器を安全に使うためのペアレンタルコントロールについての紹介です",
+    "summary": "子どもがゲーム機やスマートフォン、パソコンを安全に使えるようにする「ペアレンタルコントロール」の設定ガイドです。ニンテンドースイッチ、iPad / iPhone、Chromebook / Android、Mac、Windowsの機器ごとに、できること・設定の入り口・主な設定項目・つまずきやすいポイントを解説します。",
     "topics": [
       "mac",
       "windows",
