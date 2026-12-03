@@ -12,9 +12,9 @@ sidebar:
 
 <https://code.visualstudio.com/>
 
-Windowsをお使いの方は、こちらの記事も参考にしてください。
+インストールの手順は、こちらも参考にしてください。
 
-<https://zenn.dev/kwaka1208/books/win_vscode_git>
+[開発環境構築ガイド](/dev-env-setup/install-visual-studio-code/)
 
 ## pygameのドキュメントについて
 プログラムを作るときにプログラミング言語の機能だけを使って全部作ることはほとんどなく、ライブラリやモッジュールと呼ばれる特定の用途向けのプログラムの塊を利用することがほとんどです。
