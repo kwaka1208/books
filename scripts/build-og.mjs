@@ -21,7 +21,6 @@ const URL_TEXT = 'books.crssrds.jp';
 
 // サイト全体（トップページなど）の画像の文言
 const SITE = {
-  label: 'PROGRAMMING & IT',
   kicker: 'プログラミング・ITの入門書',
   title: ['{crossroads}', 'books'],
   bg: '#f6f3ec',
@@ -39,14 +38,13 @@ const titleLine = (line, accent) =>
     )
     .join('');
 
-// 表紙と同じ並び: 左上にラベル、中ほどに説明とタイトル、左下に下線つきの社名
-const textBlock = ({ label, kicker, title }, accent) => `
-  <text x="${PAD}" y="${PAD + 24}" font-family="${MONO}" font-size="24" font-weight="600" letter-spacing="2.9">${esc(label)}</text>
-  <text x="${PAD}" y="232" font-size="36" font-weight="700">${esc(kicker)}</text>
+// 表紙と同じ並び: 説明とタイトル、左下に下線つきの社名（表紙の英字ラベルは入れない）
+const textBlock = ({ kicker, title }, accent) => `
+  <text x="${PAD}" y="196" font-size="36" font-weight="700">${esc(kicker)}</text>
   ${title
     .map(
       (line, i) =>
-        `<text x="${PAD}" y="${336 + i * 98}" font-size="76" font-weight="800" letter-spacing="1">${titleLine(line, accent)}</text>`,
+        `<text x="${PAD}" y="${300 + i * 98}" font-size="76" font-weight="800" letter-spacing="1">${titleLine(line, accent)}</text>`,
     )
     .join('\n  ')}
   <rect x="${PAD}" y="${H - PAD - 46}" width="212" height="5" fill="${accent}"/>
