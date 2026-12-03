@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'crossroads books',
-      description: 'Zennで公開しているプログラミング・ITの入門書をまとめたサイトです。',
+      description: 'プログラミング・ITの入門書をまとめたサイトです。',
       defaultLocale: 'root',
       locales: { root: { label: '日本語', lang: 'ja' } },
       customCss: ['./src/styles/custom.css'],

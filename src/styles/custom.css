@@ -70,7 +70,7 @@ h4 {
   font-weight: 600;
 }
 
-/* Zenn の画像幅指定（![](... =300x)）を再現する */
+/* 画像の表示幅を指定する（<div class="zenn-img" style="--zenn-img-width: 300px">） */
 .sl-markdown-content .zenn-img img {
   width: var(--zenn-img-width);
   max-width: 100%;
