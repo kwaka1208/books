@@ -69,5 +69,7 @@ node scripts/convert-from-zenn.mjs <zennリポジトリのパス>
 ## 公開
 
 `main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）でビルドされ、GitHub Pages に公開されます。
-独自ドメイン `books.crssrds.jp` は `public/CNAME` と `astro.config.mjs` の `site` で設定しています。
-DNS では `books.crssrds.jp` を `kwaka1208.github.io` への CNAME にしています。
+独自ドメイン `books.crssrds.jp` はリポジトリの Settings → Pages の Custom domain で設定しています。
+GitHub Actions で公開しているため、`CNAME` ファイルは使いません（置いても無視されます）。
+ドメインを変えるときは、Settings の Custom domain と `astro.config.mjs` の `site` を合わせて変更してください。
+DNS では `books.crssrds.jp` を `kwaka1208.github.io` への CNAME レコードにしています。

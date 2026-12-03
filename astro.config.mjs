@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
 
-// GitHub Pages に独自ドメイン（public/CNAME）で公開する
+// GitHub Pages に独自ドメインで公開する（ドメインは Settings → Pages の Custom domain で設定）
 export default defineConfig({
   site: 'https://books.crssrds.jp',
   integrations: [
