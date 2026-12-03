@@ -3,27 +3,27 @@
 Zenn で公開している本を [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/) でまとめたサイトです。
 本ごとに独立したサイドバーを持ち、それぞれ個別の URL でリンクできます。
 
-https://kwaka1208.github.io/books/
+https://books.crssrds.jp/
 
 | 本 | URL |
 |---|---|
-| 「2048」ゲーム開発ではじめる React.js + TypeScript | `/books/react-2048-tutorial/` |
-| プロフィールサイト制作ではじめる Astro + GitHub Pages | `/books/astro-website-tutorial/` |
-| はじめてのGitとGitHub | `/books/git-github-tutorial/` |
-| ゼロから始めるNode.js入門 | `/books/nodejs-intro/` |
-| 開発環境構築ガイド | `/books/dev-env-setup/` |
-| じゃんけんで学ぶプログラミング | `/books/janken-algorithm/` |
-| pygameでゲームを作ろう | `/books/pygame-programming/` |
-| PythonでWebAPIを使ってみよう | `/books/python-with-webapi/` |
-| 子どものためのデジタル安全設定 | `/books/parental-control/` |
+| 「2048」ゲーム開発ではじめる React.js + TypeScript | `/react-2048-tutorial/` |
+| プロフィールサイト制作ではじめる Astro + GitHub Pages | `/astro-website-tutorial/` |
+| はじめてのGitとGitHub | `/git-github-tutorial/` |
+| ゼロから始めるNode.js入門 | `/nodejs-intro/` |
+| 開発環境構築ガイド | `/dev-env-setup/` |
+| じゃんけんで学ぶプログラミング | `/janken-algorithm/` |
+| pygameでゲームを作ろう | `/pygame-programming/` |
+| PythonでWebAPIを使ってみよう | `/python-with-webapi/` |
+| 子どものためのデジタル安全設定 | `/parental-control/` |
 
-各章は `/books/<本>/<章>/` です（Zenn の章名から先頭の番号を外したもの。例: `/books/react-2048-tutorial/setup/`）。
+各章は `/<本>/<章>/` です（Zenn の章名から先頭の番号を外したもの。例: `/react-2048-tutorial/setup/`）。
 
 ## 開発
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/books/
+npm run dev      # http://localhost:4321/
 npm run build    # dist/ に静的サイトを出力
 npm run preview  # ビルド結果を確認
 ```
@@ -63,4 +63,5 @@ node scripts/convert-from-zenn.mjs <zennリポジトリのパス>
 ## 公開
 
 `main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）でビルドされ、GitHub Pages に公開されます。
-リポジトリ名を変えた場合は、`astro.config.mjs` の `base` と `scripts/convert-from-zenn.mjs` の `BASE` を合わせてください。
+独自ドメイン `books.crssrds.jp` は `public/CNAME` と `astro.config.mjs` の `site` で設定しています。
+DNS では `books.crssrds.jp` を `kwaka1208.github.io` への CNAME にしています。

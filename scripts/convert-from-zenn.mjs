@@ -14,7 +14,7 @@ if (!zennRoot) {
   process.exit(1);
 }
 
-const BASE = '/books'; // astro.config.mjs の base と合わせる
+const BASE = ''; // astro.config.mjs の base と合わせる（独自ドメインでルートに置くので空）
 const bookSlugs = JSON.parse(readFileSync('scripts/books.json', 'utf8'));
 const docsDir = 'src/content/docs';
 const assetsDir = 'src/assets';
@@ -32,7 +32,7 @@ const bookTitle = Object.fromEntries(books.map((b) => [b.slug, b.config.title]))
 function localizeZennUrl(url) {
   const m = url.match(/^https:\/\/zenn\.dev\/kwaka1208\/books\/([^/\s)]+)(?:\/viewer\/([^/\s)#]+))?\/?$/);
   if (!m || !bookTitle[m[1]]) return null;
-  return `${BASE}/${m[1]}/${m[2] ? chapterSlug(m[2]) + '/' : ''}`;
+  return { slug: m[1], path: `${BASE}/${m[1]}/${m[2] ? chapterSlug(m[2]) + '/' : ''}` };
 }
 
 function convertBody(body, { book, outFile }) {
@@ -84,17 +84,14 @@ function convertBody(body, { book, outFile }) {
       // URLだけの行（Zenn ではリンクカード）
       if ((m = line.trim().match(/^(https?:\/\/\S+)$/))) {
         const local = localizeZennUrl(m[1]);
-        if (local) {
-          const slug = local.split('/')[2];
-          return `[${bookTitle[slug]}](${local})`;
-        }
+        if (local) return `[${bookTitle[local.slug]}](${local.path})`;
         return `<${m[1]}>`;
       }
 
       // 文中の Zenn の本へのリンク
       line = line.replace(/\]\((https:\/\/zenn\.dev\/kwaka1208\/books\/[^)\s]+)\)/g, (all, url) => {
         const local = localizeZennUrl(url);
-        return local ? `](${local})` : all;
+        return local ? `](${local.path})` : all;
       });
       return line;
     })

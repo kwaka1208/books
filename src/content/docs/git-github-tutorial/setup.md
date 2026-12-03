@@ -143,7 +143,7 @@ Fedora、Red Hat Enterprise Linux、Arch Linuxなど、ほかのディストリ�
 :::note
 インストールでつまずいた場合は、次の本の「Gitのインストール」の章に、より詳しい手順があります。
 
-[開発環境構築ガイド](/books/dev-env-setup/)
+[開発環境構築ガイド](/dev-env-setup/)
 :::
 
 ---

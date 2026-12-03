@@ -4,11 +4,9 @@ import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
 
-// GitHub Pages（プロジェクトページ）で公開する
-// リポジトリ名を変えたら base も合わせる（scripts/convert-from-zenn.mjs の BASE も）
+// GitHub Pages に独自ドメイン（public/CNAME）で公開する
 export default defineConfig({
-  site: 'https://kwaka1208.github.io',
-  base: '/books',
+  site: 'https://books.crssrds.jp',
   integrations: [
     starlight({
       title: 'crossroads books',

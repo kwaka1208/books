@@ -87,7 +87,7 @@ GitHub FreeでPagesを使えるのはPublicリポジトリです。第9章で作
 
 静的サイトの作り方については、次の本が参考になります。
 
-[プロフィールサイト制作ではじめる Astro + GitHub Pages](/books/astro-website-tutorial/)
+[プロフィールサイト制作ではじめる Astro + GitHub Pages](/astro-website-tutorial/)
 
 ### オープンソースに触れてみる
 
