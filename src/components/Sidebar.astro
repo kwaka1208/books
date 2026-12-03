@@ -2,15 +2,19 @@
 // 本のページの左メニュー: 他の本へのリンクは出さず、いま読んでいる本の目次だけを表示する
 // （starlight-sidebar-topics の Sidebar を置き換えている）
 import Default from '@astrojs/starlight/components/Sidebar.astro';
+import CoverArt from '@/components/CoverArt.astro';
 
 const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics;
 const current = isPageWithTopic ? topics.find((topic) => topic.isCurrent) : undefined;
+// 本のスラッグ（URL の最初の部分。例: /astro-website-tutorial/setup/ → astro-website-tutorial）
+const slug = Astro.locals.starlightRoute.id.split('/')[0];
 ---
 
 {
   current && (
     <a href={current.link} class="book-title">
       {current.label}
+      <CoverArt slug={slug} class="book-cover" />
     </a>
   )
 }
@@ -30,5 +34,19 @@ const current = isPageWithTopic ? topics.find((topic) => topic.isCurrent) : unde
   }
   .book-title:hover {
     color: var(--sl-color-text-accent);
+  }
+  /* タイトルの下に表紙を小さく置く（クリックで本の表紙ページへ） */
+  .book-title :global(.book-cover) {
+    width: 8.5rem;
+    margin-top: 0.75rem;
+    transition: transform 0.15s ease;
+  }
+  .book-title:hover :global(.book-cover) {
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .book-title :global(.book-cover) {
+      transition: none;
+    }
   }
 </style>

@@ -81,3 +81,11 @@ h4 {
   font-size: var(--sl-text-lg);
   line-height: 1.5;
 }
+
+/* 左上のサイト名（ロゴ）は自社のテーマカラーのネイビーにする（ダークモードでは背景に沈むので白） */
+:root[data-theme='light'] .site-title {
+  color: #202f55;
+}
+:root[data-theme='dark'] .site-title {
+  color: var(--sl-color-white);
+}
