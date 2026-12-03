@@ -1,0 +1,30 @@
+---
+title: 「2048」ゲーム開発ではじめる React.js + TypeScript
+description: 人気パズルゲーム「2048」の開発を通じて、React.jsとTypeScriptの基本を学ぶ初心者向けチュートリアルです。
+template: splash
+hero:
+  tagline: 人気パズルゲーム「2048」の開発を通じて、React.jsとTypeScriptの基本を学ぶ初心者向けチュートリアルです。プロジェクト作成から状態管理・ゲームロジック・スタイリングまでを段階的に解説します。
+  image:
+    file: ../../assets/cover.png
+  actions:
+    - text: はじめる
+      link: /chapters/about/
+      icon: right-arrow
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="対象読者" icon="open-book">
+    ReactもTypeScriptもはじめて学ぶ方。HTMLやCSSに少し触れたことがあれば読み進められます。
+  </Card>
+  <Card title="完成するもの" icon="rocket">
+    矢印キーで遊べる4×4の2048ゲーム。スコア表示とゲームオーバー判定つきです。
+  </Card>
+  <Card title="使用する技術" icon="seti:typescript">
+    React.js、TypeScript、CSS、Vite
+  </Card>
+  <Card title="進め方" icon="list-format">
+    全14章。コードを少しずつ書き加えながら、ブラウザで動くゲームを完成させます。
+  </Card>
+</CardGrid>
