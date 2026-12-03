@@ -1,8 +1,7 @@
 ---
 // トップページの本の一覧
-import { Image } from 'astro:assets';
+import CoverArt from '@/components/CoverArt.astro';
 import books from '@/data/books.json';
-import { getCover } from '@/data/covers';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -10,11 +9,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <ul class="books">
   {
     books.map((book) => {
-      const cover = getCover(book.cover);
-      return (
+            return (
         <li>
           <a href={`${base}/${book.slug}/`}>
-            {cover && <Image src={cover} alt="" width={360} class="cover" />}
+            <CoverArt slug={book.slug} class="cover" />
             <span class="title">{book.title}</span>
           </a>
           <p>{book.summary}</p>
@@ -40,14 +38,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     color: inherit;
     text-decoration: none;
   }
-  .cover {
-    width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
-    box-shadow: var(--sl-shadow-sm);
+  .books :global(.cover) {
     transition: transform 0.2s ease;
   }
-  .books a:hover .cover {
+  .books a:hover :global(.cover) {
     transform: translateY(-2px);
   }
   .title {

@@ -4,7 +4,7 @@
 // - 取り込む本は scripts/books.json の順番どおり
 // - 各本は src/content/docs/<本のスラッグ>/ に出力し、URL は /<base>/<本のスラッグ>/<章>/ になる
 // - 本の一覧（タイトル・概要・タグ）は src/data/books.json に書き出し、サイドバーとトップページから参照する
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { parse } from 'yaml';
 
@@ -107,14 +107,6 @@ for (const { slug, config } of books) {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
 
-  // 表紙
-  let cover = null;
-  if (existsSync(join(srcDir, 'cover.png'))) {
-    mkdirSync(join(assetsDir, 'covers'), { recursive: true });
-    copyFileSync(join(srcDir, 'cover.png'), join(assetsDir, 'covers', `${slug}.png`));
-    cover = `${slug}.png`;
-  }
-
   // 本の表紙ページ
   const first = chapterSlug(config.chapters[0]);
   writeFileSync(
@@ -150,7 +142,6 @@ import BookCover from '@/components/BookCover.astro';
     title: config.title,
     summary: config.summary ?? '',
     topics: config.topics ?? [],
-    cover,
     chapters: config.chapters.length,
   });
   console.log(`${slug}: ${config.chapters.length} chapters`);

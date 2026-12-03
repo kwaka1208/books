@@ -1,0 +1,131 @@
+---
+// CSSで描く本の表紙。文言は src/data/covers.ts で管理する
+// 大きさは置き場所の幅に合わせて変わる（文字サイズは cqi = 表紙の幅に対する割合）
+import { COVERS } from '@/data/covers';
+
+interface Props {
+  slug: string;
+  class?: string;
+}
+
+const { slug, class: className } = Astro.props;
+const cover = COVERS[slug];
+if (!cover) throw new Error(`表紙の文言がありません: src/data/covers.ts に "${slug}" を追加してください`);
+
+// "{React.js} +" → [{ text: 'React.js', accent: true }, { text: ' +', accent: false }]
+const parse = (line: string) =>
+  line
+    .split(/(\{[^}]*\})/)
+    .filter(Boolean)
+    .map((part) =>
+      part.startsWith('{') ? { text: part.slice(1, -1), accent: true } : { text: part, accent: false },
+    );
+---
+
+<div class:list={['cover', `accent-${cover.accent ?? 'blue'}`, className]} aria-hidden="true">
+  <div class="inner">
+    <p class="label">{cover.label}</p>
+    <div class="body">
+      <span class="rule"></span>
+      <p class="kicker">{cover.kicker}</p>
+      <p class="title">
+        {
+          cover.title.map((line) => (
+            <span class="line">{parse(line).map((p) => (p.accent ? <em>{p.text}</em> : p.text))}</span>
+          ))
+        }
+      </p>
+      <p class="caption">{cover.caption.map((line) => <span class="line">{line}</span>)}</p>
+    </div>
+    <p class="publisher">crossroads<br />inc.</p>
+  </div>
+</div>
+
+<style>
+  .cover {
+    --cover-bg-top: #0d1630;
+    --cover-bg-bottom: #16295a;
+    --cover-text: #f2f5fb;
+    --cover-sub: #c3cbe0;
+    --cover-accent: #79b0ff;
+
+    container-type: inline-size;
+    aspect-ratio: 5 / 7;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    color: var(--cover-text);
+    background:
+      /* 縦の細いガイド線 */
+      linear-gradient(90deg, transparent calc(87.5% - 1px), rgb(255 255 255 / 0.05) 87.5%, transparent calc(87.5% + 1px)),
+      linear-gradient(90deg, transparent calc(95% - 1px), rgb(255 255 255 / 0.04) 95%, transparent calc(95% + 1px)),
+      linear-gradient(180deg, var(--cover-bg-top), var(--cover-bg-bottom));
+    box-shadow: var(--sl-shadow-md);
+  }
+  .accent-coral {
+    --cover-accent: #ff8a6b;
+  }
+
+  .inner {
+    position: relative;
+    height: 100%;
+    padding: 7cqi 8.5cqi;
+  }
+  p {
+    margin: 0;
+  }
+
+  .label {
+    font-family: var(--sl-font-mono);
+    font-size: 1.6cqi;
+    letter-spacing: 0.2em;
+    color: var(--cover-sub);
+  }
+
+  .body {
+    position: absolute;
+    inset-inline: 8.5cqi;
+    top: 34%;
+  }
+  .rule {
+    display: block;
+    width: 5.5cqi;
+    height: 0.5cqi;
+    margin-bottom: 3cqi;
+    background: var(--cover-accent);
+  }
+  .kicker {
+    font-family: var(--sl-font-mono);
+    font-size: 3.2cqi;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .title {
+    margin-top: 2cqi;
+    font-size: 8.6cqi;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+  .title em {
+    font-style: normal;
+    color: var(--cover-accent);
+  }
+  .caption {
+    margin-top: 5cqi;
+    font-size: 2.6cqi;
+    line-height: 1.8;
+    color: var(--cover-sub);
+  }
+  .line {
+    display: block;
+  }
+
+  .publisher {
+    position: absolute;
+    left: 8.5cqi;
+    bottom: 6cqi;
+    font-size: 2.4cqi;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+</style>

@@ -36,12 +36,18 @@ scripts/convert-from-zenn.mjs  # Zenn の原稿から変換するスクリプト
 src/content/docs/index.mdx     # トップページ（本の一覧）
 src/content/docs/<本>/         # 各本（index.mdx が表紙ページ、*.md が各章）
 src/data/books.json            # 本の一覧（変換スクリプトが生成。サイドバーとトップページが参照）
-src/assets/covers/             # 表紙画像（変換スクリプトがコピー）
+src/data/covers.ts             # 表紙の文言（手で編集する）
 src/assets/images/             # 本文の画像（変換スクリプトがコピー）
-src/components/                # 表紙ページ・本の一覧の部品
+src/components/                # 表紙（CoverArt）・表紙ページ・本の一覧の部品
 ```
 
-`src/content/docs/<本>/`、`src/data/books.json`、`src/assets/` は変換スクリプトの出力です。原稿の修正は Zenn 側で行い、変換し直してください。
+`src/content/docs/<本>/`、`src/data/books.json`、`src/assets/images/` は変換スクリプトの出力です。原稿の修正は Zenn 側で行い、変換し直してください。
+
+## 表紙
+
+表紙は画像ではなく CSS で描いています（`src/components/CoverArt.astro`）。
+文言は `src/data/covers.ts` で本ごとに設定します。タイトルの `{ }` で囲んだ部分がアクセントカラーになります。
+本を追加したときは、ここにも表紙の文言を追加してください（ないとビルドエラーになります）。
 
 ## Zenn の原稿から取り込み直す
 
