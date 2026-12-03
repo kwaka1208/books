@@ -1,5 +1,5 @@
 ---
-// CSSで描く本の表紙。文言は src/data/covers.ts で管理する
+// CSSで描く本の表紙。文言と色は src/data/covers.ts で管理する
 // 大きさは置き場所の幅に合わせて変わる（文字サイズは cqi = 表紙の幅に対する割合）
 import { COVERS } from '@/data/covers';
 
@@ -22,11 +22,11 @@ const parse = (line: string) =>
     );
 ---
 
-<div class:list={['cover', `accent-${cover.accent ?? 'blue'}`, className]} aria-hidden="true">
+<div class:list={['cover', `color-${cover.color}`, className]} aria-hidden="true">
   <div class="inner">
+    <span class="shape"></span>
     <p class="label">{cover.label}</p>
     <div class="body">
-      <span class="rule"></span>
       <p class="kicker">{cover.kicker}</p>
       <p class="title">
         {
@@ -35,97 +35,102 @@ const parse = (line: string) =>
           ))
         }
       </p>
-      <p class="caption">{cover.caption.map((line) => <span class="line">{line}</span>)}</p>
     </div>
-    <p class="publisher">crossroads<br />inc.</p>
+    <p class="publisher">crossroads inc.</p>
   </div>
 </div>
 
 <style>
-  .cover {
-    --cover-bg-top: #0d1630;
-    --cover-bg-bottom: #16295a;
-    --cover-text: #f2f5fb;
-    --cover-sub: #c3cbe0;
-    --cover-accent: #79b0ff;
+  /* 色の組み合わせ: 背景 / 図形 / アクセント（背景の上で読める濃さ） */
+  .color-sky { --bg: #e3effc; --shape: #c4dcf6; --accent: #1d5fae; }
+  .color-lavender { --bg: #ece7f8; --shape: #d6ccf0; --accent: #5a3ea8; }
+  .color-peach { --bg: #fde8db; --shape: #f8cdb3; --accent: #ad4319; }
+  .color-mint { --bg: #e0f2e7; --shape: #bfe3cc; --accent: #1b7342; }
+  .color-sand { --bg: #f1ece1; --shape: #e0d5bf; --accent: #74561b; }
+  .color-lemon { --bg: #fbf3d0; --shape: #f2e39f; --accent: #7f5c00; }
+  .color-lime { --bg: #ebf4d9; --shape: #d3e7ae; --accent: #47720f; }
+  .color-aqua { --bg: #dcf2f2; --shape: #b3e2e1; --accent: #0d6a6d; }
+  .color-rose { --bg: #fce4ea; --shape: #f5c4d1; --accent: #ab2a50; }
 
+  .cover {
+    --ink: #202f55;
+
+    position: relative;
     container-type: inline-size;
     aspect-ratio: 5 / 7;
     overflow: hidden;
-    border-radius: 0.5rem;
-    color: var(--cover-text);
-    background:
-      /* 縦の細いガイド線 */
-      linear-gradient(90deg, transparent calc(87.5% - 1px), rgb(255 255 255 / 0.05) 87.5%, transparent calc(87.5% + 1px)),
-      linear-gradient(90deg, transparent calc(95% - 1px), rgb(255 255 255 / 0.04) 95%, transparent calc(95% + 1px)),
-      linear-gradient(180deg, var(--cover-bg-top), var(--cover-bg-bottom));
-    box-shadow: var(--sl-shadow-md);
-  }
-  .accent-coral {
-    --cover-accent: #ff8a6b;
+    border-radius: 0.375rem;
+    background: var(--bg);
+    color: var(--ink);
+    /* 白い背景でも表紙の輪郭がわかるように、ごく薄い線を入れる */
+    box-shadow: inset 0 0 0 1px rgb(32 47 85 / 0.08);
   }
 
+  /* cqi は表紙（.cover）の幅が基準。余白と並びは内側の要素で持つ */
   .inner {
     position: relative;
     height: 100%;
-    padding: 7cqi 8.5cqi;
+    display: flex;
+    flex-direction: column;
+    padding: 9cqi;
   }
+
   p {
+    position: relative; /* 円より手前に置く */
     margin: 0;
+  }
+
+  /* 右下の円。本の色ごとの雰囲気だけを伝える飾り */
+  .shape {
+    width: 86cqi;
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    right: -30cqi;
+    bottom: -26cqi;
+    background: var(--shape);
   }
 
   .label {
     font-family: var(--sl-font-mono);
-    font-size: 1.6cqi;
-    letter-spacing: 0.2em;
-    color: var(--cover-sub);
+    font-size: 4cqi;
+    font-weight: 600;
+    letter-spacing: 0.12em;
   }
 
   .body {
-    position: absolute;
-    inset-inline: 8.5cqi;
-    top: 34%;
-  }
-  .rule {
-    display: block;
-    width: 5.5cqi;
-    height: 0.5cqi;
-    margin-bottom: 3cqi;
-    background: var(--cover-accent);
+    position: relative;
+    margin-top: 16cqi;
   }
   .kicker {
-    font-family: var(--sl-font-mono);
-    font-size: 3.2cqi;
+    font-size: 5cqi;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    line-height: 1.5;
+    word-break: auto-phrase;
   }
   .title {
-    margin-top: 2cqi;
-    font-size: 8.6cqi;
+    margin-top: 3cqi;
+    font-size: 10cqi;
     font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
+    line-height: 1.3;
+    word-break: auto-phrase;
   }
   .title em {
     font-style: normal;
-    color: var(--cover-accent);
-  }
-  .caption {
-    margin-top: 5cqi;
-    font-size: 2.6cqi;
-    line-height: 1.8;
-    color: var(--cover-sub);
+    color: var(--accent);
   }
   .line {
     display: block;
   }
 
+  /* 文言が長くても重ならないよう、下端に押し出す */
   .publisher {
-    position: absolute;
-    left: 8.5cqi;
-    bottom: 6cqi;
-    font-size: 2.4cqi;
+    margin-top: auto;
+    align-self: flex-start;
+    padding-top: 2.5cqi;
+    border-top: 0.8cqi solid var(--accent);
+    font-size: 4cqi;
     font-weight: 700;
-    line-height: 1.1;
+    letter-spacing: 0.02em;
   }
 </style>

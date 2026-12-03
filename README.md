@@ -36,7 +36,9 @@ scripts/convert-from-zenn.mjs  # Zenn の原稿から変換するスクリプト
 src/content/docs/index.mdx     # トップページ（本の一覧）
 src/content/docs/<本>/         # 各本（index.mdx が表紙ページ、*.md が各章）
 src/data/books.json            # 本の一覧（変換スクリプトが生成。サイドバーとトップページが参照）
-src/data/covers.ts             # 表紙の文言（手で編集する）
+src/data/covers.ts             # 表紙の文言と色（手で編集する）
+src/data/categories.ts         # トップページのカテゴリー（手で編集する）
+src/styles/custom.css          # 文字サイズの段階など、サイト全体のスタイル
 src/assets/images/             # 本文の画像（変換スクリプトがコピー）
 src/components/                # 表紙（CoverArt）・表紙ページ・本の一覧の部品
 ```
@@ -46,8 +48,19 @@ src/components/                # 表紙（CoverArt）・表紙ページ・本の
 ## 表紙
 
 表紙は画像ではなく CSS で描いています（`src/components/CoverArt.astro`）。
-文言は `src/data/covers.ts` で本ごとに設定します。タイトルの `{ }` で囲んだ部分がアクセントカラーになります。
+文言と色は `src/data/covers.ts` で本ごとに設定します。タイトルの `{ }` で囲んだ部分がアクセントカラーになります。
+色は `sky` `lavender` `peach` `mint` `sand` `lemon` `lime` `aqua` `rose` から選びます（パステルの背景・円・アクセントの組み合わせは `CoverArt.astro` で定義）。
 本を追加したときは、ここにも表紙の文言を追加してください（ないとビルドエラーになります）。
+
+## カテゴリー
+
+トップページは `src/data/categories.ts` のカテゴリーごとにセクションを分けて表示します。
+本を追加したら、どれかのカテゴリーの `books` にスラッグを追加してください（入れ忘れた本は最後の「その他」に表示されます）。
+
+## 文字サイズ
+
+本文 16px を基準に、ページタイトル 28px、h2 22px、h3 18px、h4 以下 16px としています（スマホではタイトル 24px、h2 20px）。
+値は `src/styles/custom.css` にまとめています。
 
 ## Zenn の原稿から取り込み直す
 
