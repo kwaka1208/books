@@ -2,6 +2,7 @@
 title: "まとめと次のステップ"
 sidebar:
   order: 14
+next: false
 ---
 
 ## チュートリアル完成！

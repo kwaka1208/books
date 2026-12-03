@@ -1,0 +1,63 @@
+---
+// 本の表紙ページ（各本の index.mdx から使う）
+import { Image } from 'astro:assets';
+import { LinkButton, Badge } from '@astrojs/starlight/components';
+import books from '@/data/books.json';
+import { getCover } from '@/data/covers';
+
+interface Props {
+  slug: string;
+  start: string;
+}
+
+const { slug, start } = Astro.props;
+const book = books.find((b) => b.slug === slug);
+if (!book) throw new Error(`Unknown book: ${slug}`);
+const cover = getCover(book.cover);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="book">
+  {cover && <Image src={cover} alt="" width={320} class="cover" loading="eager" fetchpriority="high" />}
+  <div class="info">
+    <p>{book.summary}</p>
+    <p class="topics">{book.topics.map((t) => <Badge text={t} variant="note" />)}</p>
+    <p class="meta">全{book.chapters}章</p>
+    <LinkButton href={`${base}/${slug}/${start}/`} icon="right-arrow">読みはじめる</LinkButton>
+  </div>
+</div>
+
+<style>
+  .book {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .cover {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: var(--sl-shadow-md);
+  }
+  .info > :first-child {
+    margin-top: 0;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .meta {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  @media (max-width: 50rem) {
+    .book {
+      grid-template-columns: 1fr;
+    }
+    .cover {
+      max-width: 240px;
+    }
+  }
+</style>

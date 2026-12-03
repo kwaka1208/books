@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "react-2048-tutorial",
+    "title": "「2048」ゲーム開発ではじめる　React.js + TypeScript",
+    "summary": "人気パズルゲーム「2048」の開発を通じて、React.jsとTypeScriptの基本を学ぶ初心者向けチュートリアルです。プロジェクト作成から状態管理・ゲームロジック・スタイリングまでを段階的に解説します。",
+    "topics": [
+      "react",
+      "typescript",
+      "javascript",
+      "初心者向け"
+    ],
+    "cover": "react-2048-tutorial.png",
+    "chapters": 14
+  },
+  {
+    "slug": "astro-website-tutorial",
+    "title": "プロフィールサイト制作ではじめる Astro + GitHub Pages",
+    "summary": "ブログ付きのプロフィールサイトを作りながら、Webフレームワーク「Astro」の基本を学ぶ初心者向けチュートリアルです。プロジェクト作成からコンポーネント・Markdownでのブログ管理・GitHub Pagesでの公開までを段階的に解説します。",
+    "topics": [
+      "astro",
+      "markdown",
+      "githubpages",
+      "初心者向け",
+      "web制作"
+    ],
+    "cover": "astro-website-tutorial.png",
+    "chapters": 16
+  },
+  {
+    "slug": "git-github-tutorial",
+    "title": "はじめてのGitとGitHub - コマンドラインで学ぶバージョン管理",
+    "summary": "バージョン管理ツール「Git」と、その共有サービス「GitHub」をゼロから学ぶ初心者向けチュートリアルです。メモ帳リポジトリを育てながら、コミット・履歴・やり直し・ブランチ・プルリクエストまでを、すべてコマンドライン操作で段階的に解説します。",
+    "topics": [
+      "git",
+      "github",
+      "初心者向け",
+      "cli",
+      "バージョン管理"
+    ],
+    "cover": "git-github-tutorial.png",
+    "chapters": 17
+  },
+  {
+    "slug": "nodejs-intro",
+    "title": "ゼロから始めるNode.js入門",
+    "summary": "JavaScriptを使ってサーバーサイド開発を始めてみよう！Node.jsの基本から、簡単なWebサーバーの作成までを丁寧に解説します。",
+    "topics": [
+      "nodejs",
+      "javascript",
+      "backend",
+      "入門"
+    ],
+    "cover": "nodejs-intro.png",
+    "chapters": 9
+  },
+  {
+    "slug": "dev-env-setup",
+    "title": "開発環境構築ガイド",
+    "summary": "Windows, macOS, Linux 対応。WSL, Node.js, Python, Git のインストールと Python 仮想環境の構築方法を解説します。.editorconfig による統一、PATH の設定、make コマンドの使い方も収録。",
+    "topics": [
+      "nodejs",
+      "python",
+      "git",
+      "環境構築"
+    ],
+    "cover": "dev-env-setup.png",
+    "chapters": 16
+  },
+  {
+    "slug": "janken-algorithm",
+    "title": "じゃんけんで学ぶプログラミング",
+    "summary": "じゃんけんの勝ち負け判定を題材に、プログラムを整理・短縮していく過程でアルゴリズムの考え方を学ぶPython入門です。Google Colabで動かしながら学べます。",
+    "topics": [
+      "python",
+      "algorithm",
+      "初心者向け"
+    ],
+    "cover": "janken-algorithm.png",
+    "chapters": 10
+  },
+  {
+    "slug": "pygame-programming",
+    "title": "pygameでゲームを作ろう",
+    "summary": "pygameを使ったPythonプログラミング入門です",
+    "topics": [
+      "python",
+      "pygame"
+    ],
+    "cover": "pygame-programming.png",
+    "chapters": 16
+  },
+  {
+    "slug": "python-with-webapi",
+    "title": "PythonでWebAPIを使ってみよう",
+    "summary": "WebAPIを使ったPythonプログラミング入門です",
+    "topics": [
+      "python",
+      "webapi",
+      "edublocks"
+    ],
+    "cover": "python-with-webapi.png",
+    "chapters": 7
+  },
+  {
+    "slug": "parental-control",
+    "title": "子どものためのデジタル安全設定",
+    "summary": "各家庭で子どもたちがデジタル機器を安全に使うためのペアレンタルコントロールについての紹介です",
+    "topics": [
+      "mac",
+      "windows",
+      "switch",
+      "ipad",
+      "iphone",
+      "android"
+    ],
+    "cover": "parental-control.png",
+    "chapters": 7
+  }
+]

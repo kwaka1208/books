@@ -1,0 +1,5 @@
+/* Zenn の画像幅指定（![](... =300x)）を再現する */
+.sl-markdown-content .zenn-img img {
+  width: var(--zenn-img-width);
+  max-width: 100%;
+}
