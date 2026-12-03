@@ -1,4 +1,4 @@
-# kwaka1208 の本
+# crossroads books
 
 Zenn で公開している本を [Astro](https://astro.build/) + [Starlight](https://starlight.astro.build/) でまとめたサイトです。
 本ごとに独立したサイドバーを持ち、それぞれ個別の URL でリンクできます。

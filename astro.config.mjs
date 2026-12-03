@@ -11,11 +11,13 @@ export default defineConfig({
   base: '/books',
   integrations: [
     starlight({
-      title: 'kwaka1208 の本',
+      title: 'crossroads books',
       description: 'Zennで公開しているプログラミング・ITの入門書をまとめたサイトです。',
       defaultLocale: 'root',
       locales: { root: { label: '日本語', lang: 'ja' } },
       customCss: ['./src/styles/custom.css'],
+      // 左メニューは読んでいる本の目次だけにする
+      components: { Sidebar: './src/components/Sidebar.astro' },
       plugins: [
         // 本ごとにサイドバーを切り替える
         starlightSidebarTopics(

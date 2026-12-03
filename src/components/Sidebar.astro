@@ -1,0 +1,34 @@
+---
+// 本のページの左メニュー: 他の本へのリンクは出さず、いま読んでいる本の目次だけを表示する
+// （starlight-sidebar-topics の Sidebar を置き換えている）
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+
+const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics;
+const current = isPageWithTopic ? topics.find((topic) => topic.isCurrent) : undefined;
+---
+
+{
+  current && (
+    <a href={current.link} class="book-title">
+      {current.label}
+    </a>
+  )
+}
+<Default><slot /></Default>
+
+<style>
+  .book-title {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0 var(--sl-sidebar-item-padding-inline, 0.5rem) 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .book-title:hover {
+    color: var(--sl-color-text-accent);
+  }
+</style>
