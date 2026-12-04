@@ -101,7 +101,7 @@ git merge origin/main
 git push
 ```
 
-`git merge` でコンフリクトが起きたら、第12章「合流させる（mergeとコンフリクト）」の手順で解決してください。
+`git merge` でコンフリクトが起きたら、第12章「合流させる（merge とコンフリクト）」の手順で解決してください。
 
 ### `Permission denied (publickey)`
 

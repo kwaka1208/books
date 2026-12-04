@@ -4,7 +4,7 @@ sidebar:
   order: 14
 ---
 
-この章では、GitHubの中心的な機能である**プルリクエスト**を使います。第11章で作った `add-categories` ブランチを、この仕組みで `main` に取り込みます。
+この章では、GitHubの中心的な機能である**プルリクエスト**を使います。第11章「ブランチを使う」で作った `add-categories` ブランチを、この仕組みで `main` に取り込みます。
 
 ---
 
@@ -373,7 +373,7 @@ This branch has conflicts that must be resolved
 
 ### GitHubの画面で解決する
 
-**Resolve conflicts** ボタンをクリックすると、ブラウザ上で編集できます。第12章で見た `<<<<<<<` などの記号を消して最終形にし、**Mark as resolved** → **Commit merge** で完了です。
+**Resolve conflicts** ボタンをクリックすると、ブラウザ上で編集できます。第12章「合流させる（merge とコンフリクト）」で見た `<<<<<<<` などの記号を消して最終形にし、**Mark as resolved** → **Commit merge** で完了です。
 
 小さなコンフリクトなら、この方法が手軽です。
 

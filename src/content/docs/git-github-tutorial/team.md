@@ -53,7 +53,7 @@ sidebar:
 | Block force pushes | `git push --force` を禁止する |
 
 :::caution
-第9章で作ったPrivateリポジトリをGitHub Freeで使っている場合、そのPrivateリポジトリではRulesetsとbranch protectionを利用できません。練習するには、機密情報が入っていないことを確認してPublicへ変更するか、Privateリポジトリで対応するプランを使います。どちらも難しければ、この節は読むだけで構いません。
+第9章「GitHubに公開する（remote と push）」で作ったPrivateリポジトリをGitHub Freeで使っている場合、そのPrivateリポジトリではRulesetsとbranch protectionを利用できません。練習するには、機密情報が入っていないことを確認してPublicへ変更するか、Privateリポジトリで対応するプランを使います。どちらも難しければ、この節は読むだけで構いません。
 :::
 
 :::note

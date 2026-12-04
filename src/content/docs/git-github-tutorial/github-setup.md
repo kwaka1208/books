@@ -385,7 +385,7 @@ ssh -vT git@github.com
 
 ## コミット用のメールアドレスを見直す
 
-第2章「Gitを使う準備」で触れた、メールアドレスの非公開設定をここで行います。
+第2章「Gitの準備と初期設定」で触れた、メールアドレスの非公開設定をここで行います。
 
 1. GitHubの Settings → **Emails**
 2. **Keep my email addresses private** にチェック

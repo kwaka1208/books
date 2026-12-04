@@ -209,7 +209,7 @@ git switch -
 
 ## ブランチの様子を図で見る
 
-第5章で紹介したコマンドが、ここで役に立ちます。
+第5章「履歴を見る（log と diff）」で紹介したコマンドが、ここで役に立ちます。
 
 ```bash
 git log --oneline --graph --all
@@ -242,10 +242,10 @@ To github.com:taro/my-notes.git
  * [new branch]      add-categories -> add-categories
 ```
 
-GitHubのリポジトリページを開くと、上部に「add-categories had recent pushes」という黄色い帯が表示されているはずです。これは第13章で使うので、いまは押さずに置いておきます。
+GitHubのリポジトリページを開くと、上部に「add-categories had recent pushes」という黄色い帯が表示されているはずです。これは第13章「プルリクエストを使う」で使うので、いまは押さずに置いておきます。
 
 :::note
-新しいブランチの初回pushでは `-u origin ブランチ名` が必要です。第9章と同じで、2回目以降は `git push` だけで済みます。
+新しいブランチの初回pushでは `-u origin ブランチ名` が必要です。第9章「GitHubに公開する（remote と push）」と同じで、2回目以降は `git push` だけで済みます。
 :::
 
 ---
@@ -274,7 +274,7 @@ git branch -D 削除したいブランチ名
 ```
 
 :::caution
-`-D` で削除した内容は、`git log` からは辿れなくなります。ただし第6章で紹介した `git reflog` には残っているので、直後であれば復旧できる可能性があります。
+`-D` で削除した内容は、`git log` からは辿れなくなります。ただし第6章「やり直す（restore・amend・reset・revert）」で紹介した `git reflog` には残っているので、直後であれば復旧できる可能性があります。
 :::
 
 なお、`add-categories` はこのあと第13章で使うので、まだ削除しないでください。
