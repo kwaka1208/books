@@ -134,15 +134,28 @@ export function getChapters(): Promise<Map<string, Chapter[]>> {
 
 // ---- 構造化データ（JSON-LD） ----
 
+// 運営会社と代表者は crssrds.jp の構造化データと同じ @id で指す。
+// 名前・ロゴ・sameAs も site.json の publisher に crssrds.jp（src/config/site.ts）と同じものを書き、
+// 同じ会社・同じ人だと AI や検索エンジンが結びつけられるようにする
 const ORGANIZATION_ID = `${SITE.publisher.url}#organization`;
+const FOUNDER_ID = `${SITE.publisher.url}#founder`;
 const WEBSITE_ID = `${absoluteUrl('/')}#website`;
 const bookId = (slug: string) => `${bookUrl(slug)}#book`;
+
+const { founder: founderData, ...publisher } = SITE.publisher;
 
 const organization = {
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
-  name: SITE.publisher.name,
-  url: SITE.publisher.url,
+  ...publisher,
+  founder: { '@id': FOUNDER_ID },
+};
+
+const founder = {
+  '@type': 'Person',
+  '@id': FOUNDER_ID,
+  ...founderData,
+  worksFor: { '@id': ORGANIZATION_ID },
 };
 
 const website = {
@@ -197,7 +210,7 @@ export async function structuredData(
   { title, description, image }: { title: string; description: string; image: string },
 ) {
   const book = findBook(id);
-  const graph: object[] = [organization, website];
+  const graph: object[] = [organization, founder, website];
 
   if (!book) {
     if (id === '') {

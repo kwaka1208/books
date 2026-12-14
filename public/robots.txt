@@ -1,5 +1,7 @@
 # 検索エンジンや AI を含め、すべてのクローラーに公開しています
+# 検索・AIによる参照・AIの学習のいずれにも使ってよい（Content Signals: https://contentsignals.org/）
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://books.crssrds.jp/sitemap-index.xml
