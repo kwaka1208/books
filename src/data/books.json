@@ -2,6 +2,7 @@
   {
     "slug": "react-2048-tutorial",
     "title": "「2048」ゲーム開発ではじめる　React.js + TypeScript",
+    "published": true,
     "summary": "人気パズルゲーム「2048」の開発を通じて、React.jsとTypeScriptの基本を学ぶ初心者向けチュートリアルです。プロジェクト作成から状態管理・ゲームロジック・スタイリングまでを段階的に解説します。",
     "topics": [
       "react",
@@ -14,6 +15,7 @@
   {
     "slug": "astro-website-tutorial",
     "title": "プロフィールサイト制作ではじめる Astro + GitHub Pages",
+    "published": true,
     "summary": "ブログ付きのプロフィールサイトを作りながら、Webフレームワーク「Astro」の基本を学ぶ初心者向けチュートリアルです。プロジェクト作成からコンポーネント・Markdownでのブログ管理・GitHub Pagesでの公開までを段階的に解説します。",
     "topics": [
       "astro",
@@ -27,6 +29,7 @@
   {
     "slug": "geolocation-stamp-rally",
     "title": "スタンプラリー制作ではじめる 位置情報Webアプリ",
+    "published": false,
     "summary": "自分の町を題材にしたスタンプラリーを作りながら、ブラウザの位置情報機能（Geolocation API）の使い方を学ぶ初心者向けチュートリアルです。現在地の取得から地図表示・距離の計算・スタンプの判定と保存・プライバシーへの配慮・GitHub Pagesでの公開までを段階的に解説します。",
     "topics": [
       "javascript",
@@ -40,6 +43,7 @@
   {
     "slug": "git-github-tutorial",
     "title": "はじめてのGitとGitHub - コマンドラインで学ぶバージョン管理",
+    "published": true,
     "summary": "バージョン管理ツール「Git」と、その共有サービス「GitHub」をゼロから学ぶ初心者向けチュートリアルです。メモ帳リポジトリを育てながら、コミット・履歴・やり直し・ブランチ・プルリクエストまでを、すべてコマンドライン操作で段階的に解説します。",
     "topics": [
       "git",
@@ -53,6 +57,7 @@
   {
     "slug": "nodejs-intro",
     "title": "ゼロから始めるNode.js入門",
+    "published": true,
     "summary": "JavaScriptでサーバーサイド開発を始めるためのNode.js入門書です。インストールと最初のプログラムから、npm、Webサーバーの作成、Express、TypeScript、データベース連携までを順に解説します。",
     "topics": [
       "nodejs",
@@ -65,6 +70,7 @@
   {
     "slug": "dev-env-setup",
     "title": "開発環境構築ガイド",
+    "published": true,
     "summary": "Windows, macOS, Linux 対応。WSL, Node.js, Python, Git のインストールと Python 仮想環境の構築方法を解説します。.editorconfig による統一、PATH の設定、make コマンドの使い方も収録。",
     "topics": [
       "nodejs",
@@ -77,6 +83,7 @@
   {
     "slug": "janken-algorithm",
     "title": "じゃんけんで学ぶプログラミング",
+    "published": true,
     "summary": "じゃんけんの勝ち負け判定を題材に、プログラムを整理・短縮していく過程でアルゴリズムの考え方を学ぶPython入門です。Google Colabで動かしながら学べます。",
     "topics": [
       "python",
@@ -88,6 +95,7 @@
   {
     "slug": "pygame-programming",
     "title": "pygameでゲームを作ろう",
+    "published": true,
     "summary": "Pythonのゲーム用ライブラリ「pygame」で、シューティングゲームを1本作りながらプログラミングを学ぶ入門書です。四角を描くところから始めて、キャラクターの移動、弾の発射、当たり判定、スコアとHP、BGM、クラスを使った設計までを段階的に解説します。",
     "topics": [
       "python",
@@ -98,6 +106,7 @@
   {
     "slug": "python-with-webapi",
     "title": "PythonでWebAPIを使ってみよう",
+    "published": true,
     "summary": "郵便番号から住所を調べるプログラムを作りながら、PythonでWebAPIを使う方法を学ぶ入門書です。ブロックを組み合わせてPythonを書けるEduBlocksを使い、WebAPIの呼び出し方と、JSONデータの読み方・取り出し方を解説します。",
     "topics": [
       "python",
@@ -109,6 +118,7 @@
   {
     "slug": "parental-control",
     "title": "子どものためのデジタル安全設定",
+    "published": true,
     "summary": "子どもがゲーム機やスマートフォン、パソコンを安全に使えるようにする「ペアレンタルコントロール」の設定ガイドです。ニンテンドースイッチ、iPad / iPhone、Chromebook / Android、Mac、Windowsの機器ごとに、できること・設定の入り口・主な設定項目・つまずきやすいポイントを解説します。",
     "topics": [
       "mac",

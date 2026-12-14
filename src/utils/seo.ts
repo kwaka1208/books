@@ -16,6 +16,13 @@ export type Chapter = {
 
 export const SITE = site;
 
+/**
+ * 一覧に並べる本（books.json の published が true の本）
+ * published が false の本も各ページは作られるので、URL を知っていれば読める。
+ * トップページの一覧・llms.txt・構造化データの本の一覧・サイトマップ・サイト内検索には出さず、ページには noindex を付ける
+ */
+export const publishedBooks = books.filter((b) => b.published);
+
 /** サイト内のパスを絶対 URL にする（末尾は / ） */
 export const absoluteUrl = (path: string) => new URL(path, SITE.url).href;
 
@@ -197,7 +204,7 @@ export async function structuredData(
       graph.push({
         '@type': 'ItemList',
         name: `${SITE.title} の本`,
-        itemListElement: books.map((b, i) => ({
+        itemListElement: publishedBooks.map((b, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           url: bookUrl(b.slug),

@@ -1,14 +1,22 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
 import site from './src/data/site.json' with { type: 'json' };
 
 // GitHub Pages に独自ドメインで公開する（ドメインは Settings → Pages の Custom domain で設定）
+// 公開前の本（books.json の published が false）のページは、サイトマップに載せない
+const unpublished = books.filter((book) => !book.published).map((book) => `/${book.slug}/`);
+
 export default defineConfig({
   site: site.url,
   integrations: [
+    // Starlight も既定でサイトマップを作るが、ここで追加すると Starlight は自分の分を作らない
+    sitemap({
+      filter: (page) => !unpublished.some((path) => new URL(page).pathname.startsWith(path)),
+    }),
     starlight({
       title: site.title,
       description: site.description,

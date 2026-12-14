@@ -55,6 +55,7 @@ src/components/                # 表紙（CoverArt）・表紙ページ・本の
    - 章の並び順はフロントマターの `sidebar.order` で決まる（表紙ページは `0`）
    - 表紙ページの `<BookCover slug="<本>" start="<最初の章>" />` で、表紙と「読みはじめる」ボタンを表示する
 2. `src/data/books.json` に本の情報（`slug` `title` `summary` `topics` `chapters`＝章の数）を追加する（`summary` は検索結果に出る説明文にもなる）
+   - `published` を `false` にすると、トップページの一覧・`/llms.txt`・サイトマップ・サイト内検索に載らず、各ページに `noindex` が付く（URL を知っていれば読める）。書き上がったら `true` にする
 3. `src/data/covers.ts` に表紙の文言と色を追加する
 4. `src/data/categories.ts` のどれかのカテゴリーにスラッグを追加する
 5. `node scripts/build-og.mjs` で OGP 画像を作る

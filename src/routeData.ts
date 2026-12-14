@@ -16,6 +16,8 @@
 // - 章のページ: フロントマターの description、なければ本文の最初の段落（src/utils/seo.ts）
 //
 // 構造化データ（JSON-LD）: 本（Book）・章（Article）・パンくずリストなど（src/utils/seo.ts）
+//
+// 公開前の本（books.json の published が false）のページには noindex を付け、サイト内検索の対象から外す
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { COVERS } from '@/data/covers';
 import { SITE, chapterDescription, findBook, structuredData } from '@/utils/seo';
@@ -54,6 +56,12 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     { tag: 'meta', attrs: { property: 'og:image:alt', content: alt } },
     { tag: 'meta', attrs: { name: 'twitter:image', content: image } },
   );
+
+  // 公開前の本は、検索エンジンにもサイト内検索（Pagefind）にも出さない
+  if (found && !found.published) {
+    head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } });
+    entry.data.pagefind = false;
+  }
 
   // 構造化データ（404 など、本でもトップでもないページには入れない）
   if (id === '' || book) {

@@ -1,8 +1,7 @@
 // AI 向けのサイトの目次（https://llmstxt.org/ の形式）
 // 本と章の一覧を、タイトル・URL・説明文つきで並べる。本文まで読む場合は /llms-full.txt
 import type { APIRoute } from 'astro';
-import books from '@/data/books.json';
-import { SITE, bookUrl, getChapters, absoluteUrl } from '@/utils/seo';
+import { SITE, bookUrl, getChapters, publishedBooks, absoluteUrl } from '@/utils/seo';
 
 export const GET: APIRoute = async () => {
   const chapters = await getChapters();
@@ -17,9 +16,9 @@ export const GET: APIRoute = async () => {
     '',
     '## 本の一覧',
     '',
-    ...books.map((b) => `- [${b.title}](${bookUrl(b.slug)}): ${b.summary}`),
+    ...publishedBooks.map((b) => `- [${b.title}](${bookUrl(b.slug)}): ${b.summary}`),
   ];
-  for (const book of books) {
+  for (const book of publishedBooks) {
     lines.push('', `## ${book.title}`, '', book.summary, '');
     for (const c of chapters.get(book.slug) ?? []) {
       lines.push(`- [${c.title}](${c.url}): ${c.description}`);
