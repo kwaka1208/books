@@ -25,6 +25,7 @@ https://github.com/kwaka1208/geolocation-stamp-rally
 | `geo.js` | 位置情報の処理。**この本で書いていくファイル** |
 | `checkpoints.json` | スタンプラリーの名前とチェックポイント |
 | `finish/` | 完成版。`geo.js` まで書き終えた状態 |
+| `README.md` `LICENSE` | テンプレートの説明と、ライセンス（MIT License） |
 
 ---
 
