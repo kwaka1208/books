@@ -17,6 +17,7 @@ sidebar:
 - `checkpoints.json` を自分の町に書き換え、デモモードで一周できた
 - 章「位置情報とプライバシー」の確認を終えた
 - リポジトリが **Public** になっている（GitHub Freeの場合）
+- `LICENSE` ファイルと、地図の右下にある「Leaflet」「地理院タイル」の表示（出典の表示）を消していない
 
 リポジトリをPrivateで作った場合は、リポジトリの **Settings** → **General** の下のほうにある **Danger Zone** の **Change visibility** から、Publicに変えられます。
 
