@@ -41,6 +41,12 @@ export const COVERS: Record<string, Cover> = {
     title: ['{Astro} +', 'GitHub Pages'],
     color: 'lavender',
   },
+  'geolocation-stamp-rally': {
+    label: 'ENGINEERING',
+    kicker: 'スタンプラリー制作ではじめる',
+    title: ['{位置情報}', 'Webアプリ'],
+    color: 'lime',
+  },
   'git-github-tutorial': {
     label: 'ENGINEERING',
     kicker: 'コマンドラインで学ぶバージョン管理',

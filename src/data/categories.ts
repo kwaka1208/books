@@ -13,7 +13,7 @@ export const CATEGORIES: Category[] = [
     id: 'web',
     label: 'Web開発',
     description: 'ブラウザで動くアプリやWebサイト、サーバーを作りながら学びます。',
-    books: ['react-2048-tutorial', 'astro-website-tutorial', 'nodejs-intro'],
+    books: ['react-2048-tutorial', 'astro-website-tutorial', 'geolocation-stamp-rally', 'nodejs-intro'],
   },
   {
     id: 'python',
