@@ -3,7 +3,30 @@
   "url": "https://books.crssrds.jp",
   "description": "日常生活からソフトウェア開発まで、デジタルに関する入門書を無料で公開しているサイトです。React、Astro、Git、Node.js、Python、ペアレンタルコントロールなどを、はじめての人にもわかるように段階的に解説します。",
   "publisher": {
-    "name": "crossroads inc.",
-    "url": "https://crssrds.jp/"
+    "name": "クロスロード株式会社",
+    "alternateName": "crossroads inc.",
+    "url": "https://crssrds.jp/",
+    "logo": "https://crssrds.jp/images/corporate/crssrds-logo.png",
+    "sameAs": [
+      "https://blog.crssrds.jp/",
+      "https://works.crssrds.jp/",
+      "https://books.crssrds.jp/",
+      "https://prtimes.jp/main/html/searchrlp/company_id/180567"
+    ],
+    "founder": {
+      "name": "若林 健一",
+      "alternateName": "Kenichi Wakabayashi",
+      "jobTitle": "代表取締役",
+      "url": "https://crssrds.jp/profile/",
+      "sameAs": [
+        "https://x.com/kwaka1208",
+        "https://zenn.dev/kwaka1208/",
+        "https://blog.crssrds.jp/",
+        "https://www.instagram.com/kwaka1208/",
+        "https://www.facebook.com/kwaka1208",
+        "https://www.amazon.co.jp/-/e/B01MY6BF57",
+        "https://www.ehonnavi.net/author.asp?n=66303"
+      ]
+    }
   }
 }

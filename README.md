@@ -68,9 +68,9 @@ src/components/                # 表紙（CoverArt）・表紙ページ・本の
 |---|---|
 | `<title>` | トップはサイト名、表紙は「本のタイトル \| crossroads books」、章は「章のタイトル \| 本のタイトル \| crossroads books」 |
 | 説明文（meta description） | トップは `site.json` の `description`、表紙は `books.json` の `summary`、章はフロントマターの `description` |
-| 構造化データ（JSON-LD） | 運営者（Organization）・サイト（WebSite）・本（Book と章の一覧）・章（Article）・パンくずリスト |
+| 構造化データ（JSON-LD） | 運営者（Organization）・代表者（Person）・サイト（WebSite）・本（Book と章の一覧）・章（Article）・パンくずリスト。会社と代表者は crssrds.jp と同じ `@id`（`https://crssrds.jp/#organization`・`#founder`）で指し、名前・ロゴ・`sameAs` は `site.json` の `publisher` に crssrds.jp と同じものを書く |
 | サイトマップ | Starlight が `/sitemap-index.xml` を自動で作る |
-| `robots.txt` | すべてのクローラーに公開し、サイトマップの場所を伝える |
+| `robots.txt` | すべてのクローラーに公開し、サイトマップの場所を伝える。`Content-Signal: search=yes, ai-input=yes, ai-train=yes`（[Content Signals](https://contentsignals.org/)）で、検索・AI による参照・AI の学習のいずれにも使ってよいことを明記する |
 | `/llms.txt` | AI 向けの目次。本と章のタイトル・URL・説明文を並べる |
 | `/llms-full.txt` | すべての本の本文を Markdown のまま 1 つにまとめたもの |
 
