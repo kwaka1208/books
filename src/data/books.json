@@ -1,5 +1,19 @@
 [
   {
+    "slug": "frontend-basics",
+    "title": "作ってわかる HTML/CSS/JavaScript",
+    "published": false,
+    "summary": "読書記録アプリ「ほんだな」を作りながら、HTMLだけでできること、CSSでできること、JavaScriptでできることを順番に学ぶ入門書です。フレームワークを使わずに、データに合わせて画面が変わるWebアプリを完成させ、ReactやVueなどのフレームワークが何を助けてくれるのかを理解できるところまで進みます。",
+    "topics": [
+      "html",
+      "css",
+      "javascript",
+      "frontend",
+      "初心者向け"
+    ],
+    "chapters": 24
+  },
+  {
     "slug": "react-2048-tutorial",
     "title": "「2048」ゲーム開発ではじめる　React.js + TypeScript",
     "published": true,

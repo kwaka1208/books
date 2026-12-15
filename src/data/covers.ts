@@ -29,6 +29,12 @@ export type Cover = {
 };
 
 export const COVERS: Record<string, Cover> = {
+  'frontend-basics': {
+    label: 'ENGINEERING',
+    kicker: '読書記録アプリで作ってわかる',
+    title: ['{HTML} / {CSS} /', 'JavaScript'],
+    color: 'aqua',
+  },
   'react-2048-tutorial': {
     label: 'ENGINEERING',
     kicker: '「2048」ゲーム開発ではじめる',
