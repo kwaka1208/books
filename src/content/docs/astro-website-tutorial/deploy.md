@@ -1,5 +1,5 @@
 ---
-title: "GitHub Pagesで公開する"
+title: "第13章 GitHub Pagesで公開する"
 sidebar:
   order: 14
 ---

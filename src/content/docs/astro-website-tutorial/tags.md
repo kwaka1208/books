@@ -1,5 +1,5 @@
 ---
-title: "タグ機能を作る"
+title: "第10章 タグ機能を作る"
 sidebar:
   order: 11
 ---

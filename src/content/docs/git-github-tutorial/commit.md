@@ -1,5 +1,5 @@
 ---
-title: "変更を記録する（add と commit）"
+title: "第4章 変更を記録する（add と commit）"
 sidebar:
   order: 5
 ---

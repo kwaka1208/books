@@ -1,5 +1,5 @@
 ---
-title: "ブランチを使う"
+title: "第11章 ブランチを使う"
 sidebar:
   order: 12
 ---

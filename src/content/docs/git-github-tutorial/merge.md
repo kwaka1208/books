@@ -1,5 +1,5 @@
 ---
-title: "合流させる（merge とコンフリクト）"
+title: "第12章 合流させる（merge とコンフリクト）"
 sidebar:
   order: 13
 ---
