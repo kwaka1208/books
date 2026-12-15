@@ -23,7 +23,7 @@ sidebar:
 ## ボタンを使う
 
 - BtnA・BtnB・BtnC と wasPressed()
-- Core2・CoreS3では画面下のタッチがボタンになる（テンプレートで設定済み）
+- Core2は画面の下のタッチ部分、CoreS3は画面の下の端がボタンになる（M5Unified の機能。CoreS3 はテンプレートで `M5.setTouchButtonHeight()` を設定済み）
 - ボタンで画面を切り替える
 
 ## 音を鳴らす

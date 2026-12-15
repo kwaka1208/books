@@ -23,25 +23,26 @@ sidebar:
 
 ## この本の進め方
 
-- テンプレートから自分のリポジトリを作り、`src/iot.cpp` の空欄を章ごとに埋めていく
+- テンプレート（https://github.com/kwaka1208/m5stack-iot-tutorial）から自分のリポジトリを作り、`src/iot.cpp`（M5Stack）と `dashboard/iot.js`（ブラウザ）の空欄を章ごとに埋めていく
 - 画面の枠組みや機種の違いへの対応は、テンプレートに用意してある
 - 最初は「まだ書いていません」と表示されていた画面が、章を進めるごとに動き出す
-- 各章の完成コードは `answers/` にあり、つまずいたときはそれをコピーして次の章に進める
+- 各章の完成コードは `answers/<章>/` にあり、つまずいたときはそれをコピーして次の章に進める
 
 <!-- mermaid の流れ図: テンプレート → iot.cpp を書く → ダッシュボードを公開 → 自分の部屋に置く -->
 
-| 章 | `iot.cpp` に書くもの |
+| 章 | 書くもの |
 |---|---|
-| 画面とボタン | 値の表示、ボタンでの画面切り替え |
-| センサーを読む | 温度・湿度・気圧の読み取り |
-| 止まらないプログラム | 一定間隔での計測 |
-| Wi-Fiにつなぐ | 接続・再接続・時刻合わせ |
-| Web APIから情報を取る | 外の天気の取得 |
-| MQTTでデータを送る | 測定値の送信 |
-| ブラウザから操作する | 命令の受け取り |
-| しきい値で知らせる | 知らせるかどうかの判定 |
-| 電池で動かす | 省電力の動作 |
-| IoTのセキュリティ | 認証付きの接続 |
+| 画面とボタン | `drawReading` `checkButtons` `beep`（値の表示、ボタン、音） |
+| センサーを読む | `beginSensor` `readSensor`（温度・湿度・気圧の読み取り） |
+| 止まらないプログラム | `isTimeTo`（一定間隔での計測） |
+| Wi-Fiにつなぐ | `beginWiFi` `keepWiFi` `beginClock`（接続・再接続・時刻合わせ） |
+| Web APIから情報を取る | `fetchWeather`（外の天気の取得） |
+| MQTTでデータを送る | `topicFor` `beginMqtt` `keepMqtt` `publishReading`（測定値の送信） |
+| ブラウザで見る | `iot.js` の `topicsToSubscribe` `parseMessage`（受け取って表示） |
+| ブラウザから操作する | `handleCommand`、`iot.js` の `buildCommand`（命令の送受信、LWT） |
+| しきい値で知らせる | `judgeAlert`（知らせるかどうかの判定） |
+| 電池で動かす | `sleepUntilNext`（ディープスリープ） |
+| IoTのセキュリティ | `beginMqtt` を書き換える（認証と暗号化） |
 
 ## この本で学べること
 
