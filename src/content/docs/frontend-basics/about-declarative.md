@@ -1,5 +1,5 @@
 ---
-title: "技術解説：命令的なUIと宣言的なUI"
+title: "22章 技術解説：命令的なUIと宣言的なUI"
 sidebar:
   order: 22
 ---

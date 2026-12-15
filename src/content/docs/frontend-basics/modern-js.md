@@ -1,5 +1,5 @@
 ---
-title: "技術解説：モダンなJavaScriptの書き方"
+title: "16章 技術解説：モダンなJavaScriptの書き方"
 sidebar:
   order: 16
 ---

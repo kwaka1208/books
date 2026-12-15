@@ -1,5 +1,5 @@
 ---
-title: "技術解説：JavaScriptの基本"
+title: "10章 技術解説：JavaScriptの基本"
 sidebar:
   order: 10
 ---

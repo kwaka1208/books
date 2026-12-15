@@ -1,5 +1,5 @@
 ---
-title: "技術解説：HTMLとは何か"
+title: "5章 技術解説：HTMLとは何か"
 sidebar:
   order: 5
 ---

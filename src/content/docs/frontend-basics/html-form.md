@@ -1,5 +1,5 @@
 ---
-title: "作品づくり2：HTMLだけで動くパーツを足す"
+title: "4章 作品づくり：HTMLだけで動くパーツを足す"
 sidebar:
   order: 4
 ---

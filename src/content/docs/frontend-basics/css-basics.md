@@ -1,5 +1,5 @@
 ---
-title: "作品づくり3：CSSで見た目を整える"
+title: "6章 作品づくり：CSSで見た目を整える"
 sidebar:
   order: 6
 ---

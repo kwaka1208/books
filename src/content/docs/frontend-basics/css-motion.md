@@ -1,5 +1,5 @@
 ---
-title: "作品づくり5：CSSだけでつける動き"
+title: "8章 作品づくり：CSSだけでつける動き"
 sidebar:
   order: 8
 ---

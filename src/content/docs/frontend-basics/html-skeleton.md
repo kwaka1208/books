@@ -1,5 +1,5 @@
 ---
-title: "作品づくり1：HTMLでページの骨組みを作る"
+title: "3章 作品づくり：HTMLでページの骨組みを作る"
 sidebar:
   order: 3
 ---

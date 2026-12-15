@@ -1,5 +1,5 @@
 ---
-title: "技術解説：CSSのしくみ"
+title: "9章 技術解説：CSSのしくみ"
 sidebar:
   order: 9
 ---

@@ -1,5 +1,5 @@
 ---
-title: "技術解説：DOMとイベント"
+title: "15章 技術解説：DOMとイベント"
 sidebar:
   order: 15
 ---
