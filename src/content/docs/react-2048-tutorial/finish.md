@@ -1,7 +1,8 @@
 ---
-title: "まとめと次のステップ"
+title: "おわりに・まとめと次のステップ"
+chapterHeading: true
 sidebar:
-  order: 14
+  order: 800
 next: false
 ---
 

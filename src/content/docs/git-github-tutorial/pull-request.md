@@ -1,10 +1,10 @@
 ---
-title: "第13章 プルリクエストを使う"
+title: "4-3 プルリクエストを使う"
 sidebar:
-  order: 14
+  order: 403
 ---
 
-この章では、GitHubの中心的な機能である**プルリクエスト**を使います。第11章「ブランチを使う」で作った `add-categories` ブランチを、この仕組みで `main` に取り込みます。
+この節では、GitHubの中心的な機能である**プルリクエスト**を使います。4-1「ブランチを使う」で作った `add-categories` ブランチを、この仕組みで `main` に取り込みます。
 
 ---
 
@@ -34,7 +34,7 @@ sidebar:
 
 ## ブランチの状態を確認する
 
-第11章で作った `add-categories` は、すでにpush済みです。念のため確認します。
+4-1で作った `add-categories` は、すでにpush済みです。念のため確認します。
 
 ```bash
 cd ~/git-practice/my-notes
@@ -51,7 +51,7 @@ git branch -a
 `-a` は「リモートのブランチも含めて表示」というオプションです。`remotes/origin/add-categories` があれば、GitHub側にも存在しています。
 
 :::note
-環境によっては `remotes/origin/HEAD -> origin/main` という行も表示されます。この章で確認するのは、`remotes/origin/add-categories` があることです。
+環境によっては `remotes/origin/HEAD -> origin/main` という行も表示されます。この節で確認するのは、`remotes/origin/add-categories` があることです。
 :::
 
 <details>
@@ -373,7 +373,7 @@ This branch has conflicts that must be resolved
 
 ### GitHubの画面で解決する
 
-**Resolve conflicts** ボタンをクリックすると、ブラウザ上で編集できます。第12章「合流させる（merge とコンフリクト）」で見た `<<<<<<<` などの記号を消して最終形にし、**Mark as resolved** → **Commit merge** で完了です。
+**Resolve conflicts** ボタンをクリックすると、ブラウザ上で編集できます。4-2「合流させる（merge とコンフリクト）」で見た `<<<<<<<` などの記号を消して最終形にし、**Mark as resolved** → **Commit merge** で完了です。
 
 小さなコンフリクトなら、この方法が手軽です。
 
@@ -389,7 +389,7 @@ git merge origin/main
 
 `git fetch origin` はリモート追跡ブランチを更新します。手元の `main` が古くても、`origin/main` を指定すればGitHub上の最新の `main` を取り込めます。
 
-コンフリクトが出るので、第12章と同じ手順で解決します。
+コンフリクトが出るので、4-2と同じ手順で解決します。
 
 ```bash
 git add 解決したファイル
@@ -405,7 +405,7 @@ pushすると、PR画面のコンフリクト表示が消えます。
 
 ---
 
-## この章のまとめ
+## この節のまとめ
 
 - プルリクエストは「取り込んでください」という提案と、その議論の場
 - baseが取り込み先、compareが取り込み元
@@ -418,4 +418,4 @@ pushすると、PR画面のコンフリクト表示が消えます。
 
 ---
 
-次の章では、チームで開発するときの流れを見ていきます。
+次の節では、チームで開発するときの流れを見ていきます。

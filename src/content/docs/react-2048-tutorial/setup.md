@@ -1,8 +1,8 @@
 ---
-title: "開発環境とプロジェクトの作成"
-description: "Reactで2048を作るための準備の章です。Node.jsのバージョンを確認し、ViteでTypeScript対応のReactプロジェクトを作成して、開発サーバーを起動するところまで進めます。"
+title: "1-1 開発環境とプロジェクトの作成"
+description: "Reactで2048を作るための準備の節です。Node.jsのバージョンを確認し、ViteでTypeScript対応のReactプロジェクトを作成して、開発サーバーを起動するところまで進めます。"
 sidebar:
-  order: 2
+  order: 101
 ---
 
 ## 必要なツールを確認する
@@ -144,4 +144,4 @@ export default App;
 - TypeScriptのファイルは `.tsx` / `.ts` という拡張子を使います
 - `npm run dev` で開発サーバーを起動しました
 
-次の章では、Reactの基本的な概念（コンポーネント・TSX・Props）をTypeScriptと合わせて学びます。
+次の節では、Reactの基本的な概念（コンポーネント・TSX・Props）をTypeScriptと合わせて学びます。

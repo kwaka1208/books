@@ -1,10 +1,10 @@
 ---
-title: "第10章 取ってくる（clone・fetch・pull）"
+title: "3-3 取ってくる（clone・fetch・pull）"
 sidebar:
-  order: 11
+  order: 303
 ---
 
-GitHubにリポジトリを置いたことで、「別の場所から取ってくる」ことができるようになりました。この章では、その方法を学びます。
+GitHubにリポジトリを置いたことで、「別の場所から取ってくる」ことができるようになりました。この節では、その方法を学びます。
 
 ---
 
@@ -251,7 +251,7 @@ git status
 
 ### 3. 変更を捨てる
 
-不要な変更なら、第6章「やり直す（restore・amend・reset・revert）」の `git restore` で捨ててからpullします。
+不要な変更なら、2-4「やり直す（restore・amend・reset・revert）」の `git restore` で捨ててからpullします。
 
 ---
 
@@ -266,14 +266,14 @@ cd gitignore
 ls
 ```
 
-第7章「記録しないファイルを決める（.gitignore）」で紹介した `.gitignore` テンプレート集です。中身を見たり、履歴をたどったりできます。
+2-5「記録しないファイルを決める（.gitignore）」で紹介した `.gitignore` テンプレート集です。中身を見たり、履歴をたどったりできます。
 
 ```bash
 git log --oneline -10
 ```
 
 :::note
-公開リポジトリは、誰でもcloneして読めます。ただし、cloneしただけではそのリポジトリへ**書き込む（pushする）権限は得られません**。変更を提案したいときは、第13章のプルリクエストを扱う章で学ぶ仕組みを使います。
+公開リポジトリは、誰でもcloneして読めます。ただし、cloneしただけではそのリポジトリへ**書き込む（pushする）権限は得られません**。変更を提案したいときは、4-3のプルリクエストを扱う節で学ぶ仕組みを使います。
 
 HTTPSとSSHは接続・認証の方式であり、書き込み権限そのものではありません。公開リポジトリを読むだけなら認証不要のHTTPSが手軽です。HTTPSでも安全なcredential helperで認証すれば、権限のあるリポジトリへpushできます。反対に、SSHのURLを使ってもGitHub上の権限が自動で付くわけではありません。
 :::
@@ -327,7 +327,7 @@ Remove-Item -Recurse my-notes-copy, gitignore
 
 ---
 
-## この章のまとめ
+## この節のまとめ
 
 - `git clone URL` でリポジトリを履歴ごと複製する
 - cloneすると `origin` は設定済み

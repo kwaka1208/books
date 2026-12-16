@@ -1,7 +1,7 @@
 ---
-title: "第8章 記事ページと動的ルーティング"
+title: "3-3 記事ページと動的ルーティング"
 sidebar:
-  order: 9
+  order: 303
 ---
 
 ## 1つのファイルで全記事のページを作る
@@ -182,4 +182,4 @@ const { Content } = await render(post);
 - `render(post)` でMarkdown本文を `<Content />` コンポーネントに変換します
 - Markdown由来のHTMLへのスタイルは `:global()` を使って当てます
 
-次の章では、サイトに画像を追加して、Astroの画像最適化機能を学びます。
+次の節では、サイトに画像を追加して、Astroの画像最適化機能を学びます。

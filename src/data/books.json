@@ -37,7 +37,7 @@
       "javascript",
       "初心者向け"
     ],
-    "chapters": 14
+    "chapters": 4
   },
   {
     "slug": "astro-website-tutorial",
@@ -51,7 +51,7 @@
       "初心者向け",
       "web制作"
     ],
-    "chapters": 16
+    "chapters": 4
   },
   {
     "slug": "geolocation-stamp-rally",
@@ -65,7 +65,7 @@
       "githubpages",
       "初心者向け"
     ],
-    "chapters": 13
+    "chapters": 4
   },
   {
     "slug": "git-github-tutorial",
@@ -79,7 +79,7 @@
       "cli",
       "バージョン管理"
     ],
-    "chapters": 17
+    "chapters": 4
   },
   {
     "slug": "nodejs-intro",
@@ -128,7 +128,7 @@
       "python",
       "pygame"
     ],
-    "chapters": 16
+    "chapters": 4
   },
   {
     "slug": "python-with-webapi",

@@ -1,7 +1,7 @@
 ---
-title: "キーボード入力の処理（useEffect）"
+title: "3-1 キーボード入力の処理（useEffect）"
 sidebar:
-  order: 9
+  order: 301
 ---
 
 ## useEffectとは
@@ -152,4 +152,4 @@ const handleKeyDown = (e: KeyboardEvent) => {
 - キーボードイベントは `window.addEventListener` で登録する
 - `useEffect` のクリーンアップでイベントを解除することを忘れずに
 
-次の章では、左右のキーが押されたときにタイルを移動・合体させるロジックを実装します。
+次の節では、左右のキーが押されたときにタイルを移動・合体させるロジックを実装します。

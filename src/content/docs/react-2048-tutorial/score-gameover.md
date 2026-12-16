@@ -1,7 +1,7 @@
 ---
-title: "スコアとゲームオーバー判定"
+title: "4-1 スコアとゲームオーバー判定"
 sidebar:
-  order: 12
+  order: 401
 ---
 
 ## スコアの仕組み
@@ -12,7 +12,7 @@ sidebar:
 - 4 + 4 → 8（8点加算）
 - 128 + 128 → 256（256点加算）
 
-スコアの加算は、前の章で実装した `slideRowLeft` 関数がすでに `gained` として返しているので、`App.tsx` で `setScore(prev => prev + result.gained)` と書くだけで動いています。
+スコアの加算は、前の節で実装した `slideRowLeft` 関数がすでに `gained` として返しているので、`App.tsx` で `setScore(prev => prev + result.gained)` と書くだけで動いています。
 
 ---
 
@@ -181,4 +181,4 @@ export default App;
 - 関数の戻り値に `: boolean` をつけると意図が明確になる
 - `{条件 && <TSX>}` で条件付きレンダリングができる
 
-次の章では、CSSでゲームの見た目をきれいに整えます。
+次の節では、CSSでゲームの見た目をきれいに整えます。

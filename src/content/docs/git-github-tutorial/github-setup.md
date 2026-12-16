@@ -1,10 +1,10 @@
 ---
-title: "第8章 GitHubのアカウントとSSH鍵の準備"
+title: "3-1 GitHubのアカウントとSSH鍵の準備"
 sidebar:
-  order: 9
+  order: 301
 ---
 
-ここからはGitHubを使います。この章では、アカウントを作り、自分のパソコンからGitHubに安全に接続できるようにします。
+ここからはGitHubを使います。この節では、アカウントを作り、自分のパソコンからGitHubに安全に接続できるようにします。
 
 ---
 
@@ -385,7 +385,7 @@ ssh -vT git@github.com
 
 ## コミット用のメールアドレスを見直す
 
-第2章「Gitの準備と初期設定」で触れた、メールアドレスの非公開設定をここで行います。
+1-2「Gitの準備と初期設定」で触れた、メールアドレスの非公開設定をここで行います。
 
 1. GitHubの Settings → **Emails**
 2. **Keep my email addresses private** にチェック
@@ -405,7 +405,7 @@ git config --global user.email "12345678+ユーザー名@users.noreply.github.co
 
 ---
 
-## この章のまとめ
+## この節のまとめ
 
 - GitHubアカウントを作り、二要素認証を設定した
 - 既存のSSH鍵は用途と登録先を確認してから再利用する
@@ -418,4 +418,4 @@ git config --global user.email "12345678+ユーザー名@users.noreply.github.co
 
 ---
 
-次の章では、いよいよローカルのリポジトリをGitHubにpushします。
+次の節では、いよいよローカルのリポジトリをGitHubにpushします。

@@ -1,7 +1,7 @@
 ---
-title: "第13章 GitHub Pagesで公開する"
+title: "4-3 GitHub Pagesで公開する"
 sidebar:
-  order: 14
+  order: 403
 ---
 
 ## サイトをインターネットに公開する
@@ -18,7 +18,7 @@ sidebar:
 
 ### 前提：Gitの基本操作
 
-この章では、Gitの基本的な操作（`git add`・`git commit`・`git push`）を使います。Gitに慣れていない方は、コマンドをそのまま入力すれば進められるようにしてありますので、安心してください。
+この節では、Gitの基本的な操作（`git add`・`git commit`・`git push`）を使います。Gitに慣れていない方は、コマンドをそのまま入力すれば進められるようにしてありますので、安心してください。
 
 ---
 
@@ -42,12 +42,12 @@ GitHubにログインして、新しいリポジトリ（コードの置き場�
 
 別の名前（例：`my-astro-site`）でも公開できますが、URLが `https://ユーザー名.github.io/my-astro-site/` のようになり、サイト内のリンクの書き方に追加の設定（`base` 設定）が必要になります。このチュートリアルでは、シンプルに済む `ユーザー名.github.io` 方式で説明を進めます。
 
-すでに `ユーザー名.github.io` を別のサイトで使っている場合など、どうしても別の名前にしたいときは、この章の最後の「補足：リポジトリ名を `ユーザー名.github.io` 以外にした場合」で手順をまとめています。先にそちらを読んでから進めてください。
+すでに `ユーザー名.github.io` を別のサイトで使っている場合など、どうしても別の名前にしたいときは、この節の最後の「補足：リポジトリ名を `ユーザー名.github.io` 以外にした場合」で手順をまとめています。先にそちらを読んでから進めてください。
 :::
 
 ### `site` 設定を確認する
 
-前の章で `astro.config.mjs` に設定した `site` が、実際のURLと一致しているか確認してください。
+前の節で `astro.config.mjs` に設定した `site` が、実際のURLと一致しているか確認してください。
 
 ```js title="astro.config.mjs（確認）"
 export default defineConfig({
@@ -112,7 +112,7 @@ YAMLファイルは**インデント（字下げ）が意味を持つ**形式で
 
 ## GitHubにpushする
 
-プロジェクト作成時にGitリポジトリを作ってあるので（第1章で「Initialize a new git repository?」にYesと答えました）、ここまでの変更をコミットして、GitHubにpushします。
+プロジェクト作成時にGitリポジトリを作ってあるので（1-1で「Initialize a new git repository?」にYesと答えました）、ここまでの変更をコミットして、GitHubにpushします。
 
 ターミナルで、プロジェクトのフォルダにいることを確認して次を実行してください。`あなたのユーザー名` は自分のものに置き換えます。
 
@@ -333,7 +333,7 @@ export async function GET(context) {
 
 `context.site` には `astro.config.mjs` の `site`（ドメインまで）が入るので、そこに `base` をつないで「サイトのトップ」を作っています。
 
-前の章で `BaseLayout.astro` の `<head>` に追記した、RSSの場所を知らせる1行も直します。
+前の節で `BaseLayout.astro` の `<head>` に追記した、RSSの場所を知らせる1行も直します。
 
 ```diff html title="src/layouts/BaseLayout.astro（head内）"
 - <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', Astro.site)} />
@@ -405,6 +405,6 @@ pushすると、GitHub Actionsが自動でビルドして数分以内にサイ�
 - `.github/workflows/deploy.yml` に、Astro公式アクションを使ったワークフローを用意しました
 - リポジトリのSettings → PagesでSourceを「GitHub Actions」にしました
 - 以降は**pushするだけでサイトが自動更新**されます
-- リポジトリ名を別の名前にした場合は、`base` の設定と `url()` によるリンクの組み立てが必要です（章末の補足）
+- リポジトリ名を別の名前にした場合は、`base` の設定と `url()` によるリンクの組み立てが必要です（節の最後の補足）
 
-次の章では、GitHub Pagesを使わずに、ビルドしたファイルを自分のサーバーに置いて公開する方法を紹介します。GitHub Pagesで公開できた方は読み飛ばして、最終章に進んでもかまいません。
+次の節では、GitHub Pagesを使わずに、ビルドしたファイルを自分のサーバーに置いて公開する方法を紹介します。GitHub Pagesで公開できた方は読み飛ばして、「おわりに」に進んでもかまいません。

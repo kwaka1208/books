@@ -1,15 +1,15 @@
 ---
-title: "近づいたらスタンプを押す"
+title: "3-1 近づいたらスタンプを押す"
 description: "チェックポイントに一定の距離まで近づいたかを判定するfindArrivedCheckpointsを書き、スタンプが押されるようにします。これまでに書いた関数の組み合わせ方、配列のfilter、判定の半径の決め方を学び、geo.jsを完成させます。"
 sidebar:
-  order: 9
+  order: 301
 ---
 
-いよいよスタンプラリーの心臓部です。これまでに書いた関数を組み合わせて、**チェックポイントに近づくとスタンプが押される**ようにします。この章で、`geo.js` は完成です。
+いよいよスタンプラリーの心臓部です。これまでに書いた関数を組み合わせて、**チェックポイントに近づくとスタンプが押される**ようにします。この節で、`geo.js` は完成です。
 
 ---
 
-## この章で書く関数
+## この節で書く関数
 
 | 関数 | 役割 |
 |---|---|
@@ -79,7 +79,7 @@ function findArrivedCheckpoints(position, checkpoints, radius, stamped) {
   if (!isAccurateEnough(position.accuracy)) return [];
 ```
 
-`!` は「〜ではない」という意味の記号です。「誤差が小さくなければ、空の配列を返して終わる」という意味になります。章「精度と誤差に向き合う」で書いた `isAccurateEnough` を、ここで使っています。
+`!` は「〜ではない」という意味の記号です。「誤差が小さくなければ、空の配列を返して終わる」という意味になります。「2-3 精度と誤差に向き合う」で書いた `isAccurateEnough` を、ここで使っています。
 
 このように、条件に合わないときに最初に `return` して関数を終わらせる書き方を、**早期リターン**といいます。残りの処理を「誤差が小さいとき」だけに絞れるので、読みやすくなります。
 
@@ -113,7 +113,7 @@ flowchart LR
     return distance <= radius;
 ```
 
-章「距離を計算する」で書いた `distanceInMeters` で距離を求め、半径以内なら `true`、外なら `false` を返します。
+「2-4 距離を計算する」で書いた `distanceInMeters` で距離を求め、半径以内なら `true`、外なら `false` を返します。
 
 これで、「まだ押していなくて、半径以内にある」チェックポイントだけが残った配列が返ります。
 
@@ -196,9 +196,9 @@ git commit -m "geo.js を完成させる"
 
 ---
 
-## この章で書いた `geo.js`
+## この節で書いた `geo.js`
 
-```js title="geo.js（この章で書いた部分）"
+```js title="geo.js（この節で書いた部分）"
 function findArrivedCheckpoints(position, checkpoints, radius, stamped) {
   // 誤差が大きいときは、誤って到着と判定しないよう何も返さない
   if (!isAccurateEnough(position.accuracy)) return [];
@@ -213,7 +213,7 @@ function findArrivedCheckpoints(position, checkpoints, radius, stamped) {
 
 ---
 
-## この章のまとめ
+## この節のまとめ
 
 - 「新しく着いた」は、誤差が小さい・まだ押していない・半径以内、の3つがそろったとき
 - 共通の条件は早期リターンで先に確かめ、チェックポイントごとの条件は `filter` で絞り込む
@@ -222,4 +222,4 @@ function findArrivedCheckpoints(position, checkpoints, radius, stamped) {
 
 ---
 
-`geo.js` が完成しました。次の章では、`checkpoints.json` を書き換えて、自分の町のスタンプラリーにします。
+`geo.js` が完成しました。次の節では、`checkpoints.json` を書き換えて、自分の町のスタンプラリーにします。

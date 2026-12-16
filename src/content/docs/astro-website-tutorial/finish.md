@@ -1,7 +1,8 @@
 ---
-title: "第15章 まとめと次のステップ"
+title: "おわりに・まとめと次のステップ"
+chapterHeading: true
 sidebar:
-  order: 16
+  order: 800
 next: false
 ---
 

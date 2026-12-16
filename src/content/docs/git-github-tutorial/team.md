@@ -1,10 +1,10 @@
 ---
-title: "第14章 チームで開発する"
+title: "4-4 チームで開発する"
 sidebar:
-  order: 15
+  order: 404
 ---
 
-ここまでは、ひとりで完結する使い方を学んできました。この章では、複数人で同じリポジトリを扱うときの流れと、GitHubの支援機能を見ていきます。
+ここまでは、ひとりで完結する使い方を学んできました。この節では、複数人で同じリポジトリを扱うときの流れと、GitHubの支援機能を見ていきます。
 
 ---
 
@@ -53,7 +53,7 @@ sidebar:
 | Block force pushes | `git push --force` を禁止する |
 
 :::caution
-第9章「GitHubに公開する（remote と push）」で作ったPrivateリポジトリをGitHub Freeで使っている場合、そのPrivateリポジトリではRulesetsとbranch protectionを利用できません。練習するには、機密情報が入っていないことを確認してPublicへ変更するか、Privateリポジトリで対応するプランを使います。どちらも難しければ、この節は読むだけで構いません。
+3-2「GitHubに公開する（remote と push）」で作ったPrivateリポジトリをGitHub Freeで使っている場合、そのPrivateリポジトリではRulesetsとbranch protectionを利用できません。練習するには、機密情報が入っていないことを確認してPublicへ変更するか、Privateリポジトリで対応するプランを使います。どちらも難しければ、この節は読むだけで構いません。
 :::
 
 :::note
@@ -326,7 +326,7 @@ Draft Pull Requestの利用可否は、リポジトリの公開範囲とGitHub�
 
 ---
 
-## この章のまとめ
+## この節のまとめ
 
 - Collaboratorとしてメンバーを招待する
 - 利用できる場合は、Rulesetsまたはbranch protectionで `main` を保護する
@@ -337,4 +337,4 @@ Draft Pull Requestの利用可否は、リポジトリの公開範囲とGitHub�
 
 ---
 
-次の章では、つまずいたときの対処法をまとめます。
+次は最後の「おわりに」です。ここまでの振り返りと、次のステップを紹介します。つまずいたときの対処法は、そのあとの付録にまとめています。

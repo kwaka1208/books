@@ -1,7 +1,7 @@
 ---
-title: "Reactの基本（コンポーネント・TSX・Props）"
+title: "1-2 Reactの基本（コンポーネント・TSX・Props）"
 sidebar:
-  order: 3
+  order: 102
 ---
 
 ## Reactとは何か
@@ -160,4 +160,4 @@ export default App;
 - **Props**：コンポーネントに外からデータを渡す仕組み
 - **interface**：Propsの形を型で定義するTypeScriptの構文
 
-次の章では、画面の「状態」を管理する `useState` を学びます。
+次の節では、画面の「状態」を管理する `useState` を学びます。
