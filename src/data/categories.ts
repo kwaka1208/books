@@ -22,6 +22,12 @@ export const CATEGORIES: Category[] = [
     books: ['firebase-hondana'],
   },
   {
+    id: 'iot',
+    label: 'IoT・電子工作',
+    description: '小さなコンピューターとセンサーで、身の回りのモノをインターネットにつなぎます。',
+    books: ['m5stack-iot-tutorial'],
+  },
+  {
     id: 'python',
     label: 'Pythonではじめるプログラミング',
     description: '身近な題材やゲームを通して、プログラミングの考え方を身につけます。',

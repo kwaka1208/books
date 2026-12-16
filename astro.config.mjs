@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
+import mermaid from 'astro-mermaid';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
 import site from './src/data/site.json' with { type: 'json' };
@@ -13,6 +14,9 @@ const unpublished = books.filter((book) => !book.published).map((book) => `/${bo
 export default defineConfig({
   site: site.url,
   integrations: [
+    // 本文の ```mermaid のコードブロックを図として表示する（Starlight より前に置く）
+    // ライト・ダークの切り替えに合わせて、図の配色も切り替える
+    mermaid({ theme: 'neutral', autoTheme: true, enableLog: false }),
     // Starlight も既定でサイトマップを作るが、ここで追加すると Starlight は自分の分を作らない
     sitemap({
       filter: (page) => !unpublished.some((path) => new URL(page).pathname.startsWith(path)),

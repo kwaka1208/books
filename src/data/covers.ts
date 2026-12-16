@@ -59,6 +59,12 @@ export const COVERS: Record<string, Cover> = {
     title: ['{位置情報}', 'Webアプリ'],
     color: 'lime',
   },
+  'm5stack-iot-tutorial': {
+    label: 'ENGINEERING',
+    kicker: '環境モニター制作ではじめる',
+    title: ['{M5Stack} ×', 'IoT'],
+    color: 'aqua',
+  },
   'git-github-tutorial': {
     label: 'ENGINEERING',
     kicker: 'コマンドラインで学ぶバージョン管理',

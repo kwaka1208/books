@@ -68,6 +68,21 @@
     "chapters": 4
   },
   {
+    "slug": "m5stack-iot-tutorial",
+    "title": "環境モニター制作ではじめる M5Stack × IoT",
+    "published": false,
+    "summary": "部屋の温度・湿度・気圧を測る環境モニターをM5Stackで作りながら、IoTの基本を学ぶチュートリアルです。センサーの読み取り、Wi-Fi・HTTP・MQTTでの通信、ブラウザのダッシュボードでの表示と操作、電池での運用、セキュリティまでを、テンプレートの空欄を埋めながら段階的に解説します。独習にもワークショップにも使えます。",
+    "topics": [
+      "m5stack",
+      "iot",
+      "esp32",
+      "mqtt",
+      "platformio",
+      "ワークショップ"
+    ],
+    "chapters": 18
+  },
+  {
     "slug": "git-github-tutorial",
     "title": "はじめてのGitとGitHub - コマンドラインで学ぶバージョン管理",
     "published": true,
