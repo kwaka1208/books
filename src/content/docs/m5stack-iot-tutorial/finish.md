@@ -1,5 +1,5 @@
 ---
-title: "おわりに・環境モニターを発展させる"
+title: "第17章 おわりに・環境モニターを発展させる"
 description: "この本で学んだIoTの基本をふりかえり、環境モニターをさらに発展させるアイデアを紹介します。CO2センサーの追加、データの蓄積、ネットワーク越しの書き換え（OTA）、複数台での運用などを取り上げます。"
 sidebar:
   order: 17
@@ -17,19 +17,19 @@ sidebar:
 
 | 章 | 書いた関数 | 学んだこと |
 |---|---|---|
-| 画面とボタン | `drawReading`・`checkButtons`・`beep` | 画面に描く、ボタンの「押された瞬間」をとらえる |
-| センサーを読む | `beginSensor`・`readSensor` | I2C でセンサーとやりとりする、読めないときに備える |
-| 止まらないプログラム | `isTimeTo` | `delay()` で待たずに、時間が来たらやる |
-| Wi-Fiにつなぐ | `beginWiFi`・`keepWiFi`・`beginClock` | 接続情報を分ける、切れたらつなぎ直す、NTP で時刻を合わせる |
-| Web APIから情報を取る | `fetchWeather` | HTTP で頼む、JSON を読む、失敗に備える |
-| MQTTでデータを送る | `topicFor`・`beginMqtt`・`keepMqtt`・`publishReading` | publish/subscribe、トピックの設計、retain |
-| ブラウザで見る | `topicsToSubscribe`・`parseMessage` | WebSocket でつなぐ、ワイルドカード、届いた文字を信用しない |
-| ブラウザから操作する | `buildCommand`・`handleCommand` | 命令を受け取る、知らない命令は無視する、LWT |
-| しきい値で知らせる | `judgeAlert` | ヒステリシスで境目のばたつきを防ぐ |
-| 電池で動かす | `sleepUntilNext` | ディープスリープ、眠る前の片付け |
-| IoTのセキュリティ | （通信路の書き換え） | 認証と暗号化、証明書で相手を確かめる |
+| 第6章 画面とボタン | `drawReading`・`checkButtons`・`beep` | 画面に描く、ボタンの「押された瞬間」をとらえる |
+| 第7章 センサーを読む | `beginSensor`・`readSensor` | I2C でセンサーとやりとりする、読めないときに備える |
+| 第8章 止まらないプログラム | `isTimeTo` | `delay()` で待たずに、時間が来たらやる |
+| 第9章 Wi-Fiにつなぐ | `beginWiFi`・`keepWiFi`・`beginClock` | 接続情報を分ける、切れたらつなぎ直す、NTP で時刻を合わせる |
+| 第10章 Web APIから情報を取る | `fetchWeather` | HTTP で頼む、JSON を読む、失敗に備える |
+| 第11章 MQTTでデータを送る | `topicFor`・`beginMqtt`・`keepMqtt`・`publishReading` | publish/subscribe、トピックの設計、retain |
+| 第12章 ブラウザで見る | `topicsToSubscribe`・`parseMessage` | WebSocket でつなぐ、ワイルドカード、届いた文字を信用しない |
+| 第13章 ブラウザから操作する | `buildCommand`・`handleCommand` | 命令を受け取る、知らない命令は無視する、LWT |
+| 第14章 しきい値で知らせる | `judgeAlert` | ヒステリシスで境目のばたつきを防ぐ |
+| 第15章 電池で動かす | `sleepUntilNext` | ディープスリープ、眠る前の片付け |
+| 第16章 IoTのセキュリティ | （通信路の書き換え） | 認証と暗号化、証明書で相手を確かめる |
 
-章「IoTのしくみ」で見た、IoT の4つの部分に当てはめてみましょう。
+第2章で見た、IoT の4つの部分に当てはめてみましょう。
 
 ```mermaid
 flowchart LR
@@ -83,7 +83,7 @@ M5Stack 用にも、Grove 端子でつなげる CO2 センサーのユニット�
 
 ### ネットワーク越しにプログラムを書き換える（OTA）
 
-章「IoTのセキュリティ」で触れた **OTA**（Over The Air）を使うと、USB ケーブルをつながずに、Wi-Fi 越しにプログラムを書き換えられます。部屋の高いところに置いた M5Stack も、取り外さずに新しいプログラムにできます。
+第16章で触れた **OTA**（Over The Air）を使うと、USB ケーブルをつながずに、Wi-Fi 越しにプログラムを書き換えられます。部屋の高いところに置いた M5Stack も、取り外さずに新しいプログラムにできます。
 
 ESP32 の Arduino 環境には、OTA のためのライブラリが用意されています。誰でも書き換えられては困るので、パスワードを設定するなど、守り方もあわせて考えてください。
 

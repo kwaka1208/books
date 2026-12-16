@@ -1,5 +1,5 @@
 ---
-title: "ブラウザで見る"
+title: "第12章 ブラウザで見る"
 description: "ブラウザからMQTTに接続し、M5Stackが送った測定値をダッシュボードに表示します。WebSocketでのMQTT接続、グラフ表示、GitHub Pagesでの公開、グループ全員の値を並べる表示を説明します。"
 sidebar:
   order: 12
@@ -61,7 +61,7 @@ M5Stack 側の `main.cpp` と `iot.cpp` の関係と同じです。画面づく�
 |---|---|
 | ブローカーのURL（WebSocket） | はじめから `wss://broker.hivemq.com:8884/mqtt` が入っている。そのままでよい |
 | グループ名 | M5Stack の `config.h` の `GROUP_NAME` と同じもの |
-| ユーザー名・パスワード | 章「IoTのセキュリティ」から使う。今は空のまま |
+| ユーザー名・パスワード | 第16章から使う。今は空のまま |
 
 「接続する」を押すと、右上が「接続済み（グループ: …）」に変わります。ただし、まだ何も表示されず、画面の上に「iot.js の topicsToSubscribe をまだ書いていません」と出ます。
 

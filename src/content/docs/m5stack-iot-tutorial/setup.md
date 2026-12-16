@@ -1,5 +1,5 @@
 ---
-title: "開発環境を整える"
+title: "第4章 開発環境を整える"
 description: "M5Stackのプログラムを書くための開発環境を用意します。VS Codeと拡張機能PlatformIOのインストール、USBドライバーの確認、M5Stackがパソコンに認識されたかの確かめ方と、認識されないときの対処を説明します。"
 sidebar:
   order: 4

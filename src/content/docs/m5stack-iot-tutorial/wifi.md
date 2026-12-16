@@ -1,5 +1,5 @@
 ---
-title: "Wi-Fiにつなぐ"
+title: "第9章 Wi-Fiにつなぐ"
 description: "M5StackをWi-Fiにつなぎ、切れたときに自動でつなぎ直すようにします。パスワードなどの接続情報をGitに入れない方法と、インターネットから正しい時刻を取得する方法（NTP）も説明します。"
 sidebar:
   order: 9
@@ -58,7 +58,7 @@ cp include/secrets.example.h include/secrets.h
 `secrets.h` が GitHub に上がらないのは、テンプレートの `.gitignore` に、次の1行があるからです。
 
 ```text title=".gitignore（抜粋）"
-# 人に見せない設定（章「Wi-Fiにつなぐ」）
+# 人に見せない設定（第9章）
 include/secrets.h
 ```
 

@@ -1,5 +1,5 @@
 ---
-title: "テンプレートから始める"
+title: "第5章 テンプレートから始める"
 description: "この本で使うテンプレートから自分のリポジトリを作り、M5Stackに初めてプログラムを書き込みます。テンプレートのファイル構成、機種ごとの書き込み方、シリアルモニターでの確かめ方、つまずいたときに使う各章の完成コードを紹介します。"
 sidebar:
   order: 5
@@ -25,7 +25,7 @@ https://github.com/kwaka1208/m5stack-iot-tutorial
 
 少し待つと、自分のアカウントに `my-env-monitor` ができあがります。中身はテンプレートと同じです。
 
-Public を選ぶのは、章「ブラウザで見る」でダッシュボードを GitHub Pages で公開するためです。Wi-Fi のパスワードなど、人に見られて困る設定は、GitHub に上がらないファイルに書く仕組みになっているので、Public にしても漏れません（章「Wi-Fiにつなぐ」で説明します）。
+Public を選ぶのは、第12章でダッシュボードを GitHub Pages で公開するためです。Wi-Fi のパスワードなど、人に見られて困る設定は、GitHub に上がらないファイルに書く仕組みになっているので、Public にしても漏れません（第9章で説明します）。
 
 ### パソコンに持ってくる
 
@@ -49,7 +49,7 @@ VS Code の **File** → **Open Folder…**（macOS では **ファイル** → 
 | `src/main.cpp` | 画面の枠組みと、全体の流れ | 書き換えない |
 | `include/iot.h` | `main.cpp` と `iot.cpp` の約束事（データの形と関数の名前） | 書き換えない |
 | `include/config.h` | 名前・グループ名・場所・間隔など、自由に変えてよい設定 | 書き換える |
-| `include/secrets.example.h` | Wi-Fi のパスワードなど、人に見せない設定の見本 | 書き換えない（章「Wi-Fiにつなぐ」でコピーして使う） |
+| `include/secrets.example.h` | Wi-Fi のパスワードなど、人に見せない設定の見本 | 書き換えない（第9章でコピーして使う） |
 | `include/root_ca.h` | 暗号化した通信で使う証明書 | 書き換えない |
 | `dashboard/` | ブラウザのダッシュボード | `iot.js` だけ書く |
 | `answers/` | 各章の完成コード | 書き換えない（見比べる用） |
@@ -69,7 +69,7 @@ void beep() {
 }
 ```
 
-上のコメントが「この関数は何をするか」、`NOT_WRITTEN("画面とボタン")` が「この関数は、章「画面とボタン」で書く」という印です。この印がある関数が呼ばれると、M5Stack の画面に「beep をまだ書いていません」と表示されます。章を進めるときは、この印を消して、関数の中身を書いていきます。
+上のコメントが「この関数は何をするか」、`NOT_WRITTEN("画面とボタン")` が「この関数は、第6章で書く」という印です。この印がある関数が呼ばれると、M5Stack の画面に「beep をまだ書いていません」と表示されます。章を進めるときは、この印を消して、関数の中身を書いていきます。
 
 ---
 
@@ -111,7 +111,7 @@ M5Stack の画面に、次のように表示されれば成功です。
 
 | 表示 | 原因と対処 |
 |---|---|
-| `Could not open port` や `Failed to connect` | ポートが見つからない。章「開発環境を整える」の「見えないとき」を確かめる |
+| `Could not open port` や `Failed to connect` | ポートが見つからない。第4章の「見えないとき」を確かめる |
 | CoreS3 で、書き込みの途中で止まる・失敗する | 下の「CoreS3 を書き込みのモードにする」を試す |
 | `UnknownPlatform` や、ダウンロードのエラー | インターネットにつながっているか確かめて、もう一度 Upload and Monitor を押す |
 | 別の機種の環境を選んでいた | 画面が真っ暗なまま、またはおかしな表示になる。自分の機種の環境で書き込み直す |
@@ -129,8 +129,8 @@ CoreS3 は、書き込みに何度も失敗すると、パソコンから見え�
 ```text
 環境モニター 起動しました（機器ID: a1b2c3）
 I2Cスキャン（SDA=2, SCL=1）: 見つかりませんでした
-[まだ書いていません] iot.cpp の beginWiFi（章「Wi-Fiにつなぐ」）
-[まだ書いていません] iot.cpp の checkButtons（章「画面とボタン」）
+[まだ書いていません] iot.cpp の beginWiFi（第9章 Wi-Fiにつなぐ）
+[まだ書いていません] iot.cpp の checkButtons（第6章 画面とボタン）
 ```
 
 機器ID や SDA・SCL の数字は、M5Stack ごと・機種ごとに違います。
@@ -159,17 +159,17 @@ Serial.printf("温度は %.1f 度です\n", temperature);
 
 | フォルダー | 章 |
 |---|---|
-| `answers/06-display-buttons/` | 画面とボタン |
-| `answers/07-sensor/` | センサーを読む |
-| `answers/08-non-blocking/` | 止まらないプログラム |
-| `answers/09-wifi/` | Wi-Fiにつなぐ |
-| `answers/10-web-api/` | Web APIから情報を取る |
-| `answers/11-mqtt-publish/` | MQTTでデータを送る |
-| `answers/12-dashboard/` | ブラウザで見る |
-| `answers/13-remote-control/` | ブラウザから操作する |
-| `answers/14-alert/` | しきい値で知らせる |
-| `answers/15-battery/` | 電池で動かす |
-| `answers/16-security/` | IoTのセキュリティ |
+| `answers/06-display-buttons/` | 第6章 画面とボタン |
+| `answers/07-sensor/` | 第7章 センサーを読む |
+| `answers/08-non-blocking/` | 第8章 止まらないプログラム |
+| `answers/09-wifi/` | 第9章 Wi-Fiにつなぐ |
+| `answers/10-web-api/` | 第10章 Web APIから情報を取る |
+| `answers/11-mqtt-publish/` | 第11章 MQTTでデータを送る |
+| `answers/12-dashboard/` | 第12章 ブラウザで見る |
+| `answers/13-remote-control/` | 第13章 ブラウザから操作する |
+| `answers/14-alert/` | 第14章 しきい値で知らせる |
+| `answers/15-battery/` | 第15章 電池で動かす |
+| `answers/16-security/` | 第16章 IoTのセキュリティ |
 
 どのフォルダーにも、`iot.cpp` と `iot.js` の2つが入っています。それぞれ、**その章までを書き終えた状態**です。
 
@@ -178,7 +178,7 @@ Serial.printf("温度は %.1f 度です\n", temperature);
 - **見比べる**: 自分の `src/iot.cpp` と、`answers/<章>/iot.cpp` を見比べる。VS Code では、エクスプローラーで2つのファイルを選び、右クリックで **Compare Selected**（選択項目の比較）を選ぶと、違うところが色分けされる
 - **追いつく**: どうしても動かないとき、ワークショップで遅れたときは、`answers/<章>/iot.cpp` を `src/iot.cpp` に、`answers/<章>/iot.js` を `dashboard/iot.js` に上書きコピーする。その章を書き終えた状態から、次の章に進める
 
-ただし、`config.h` と `secrets.h`（章「Wi-Fiにつなぐ」で作る）は、`answers/` に入っていません。これらは自分の設定なので、上書きされずに残ります。
+ただし、`config.h` と `secrets.h`（第9章で作る）は、`answers/` に入っていません。これらは自分の設定なので、上書きされずに残ります。
 
 ---
 

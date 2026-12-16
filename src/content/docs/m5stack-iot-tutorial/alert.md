@@ -1,5 +1,5 @@
 ---
-title: "しきい値で知らせる"
+title: "第14章 しきい値で知らせる"
 description: "湿度などの値が決めた範囲を外れたときに、画面と音とダッシュボードで知らせます。境目で知らせが何度も繰り返されないようにするヒステリシスの考え方を説明します。"
 sidebar:
   order: 14
@@ -18,7 +18,7 @@ sidebar:
 「この値を超えたら知らせる」という境目の値を、**しきい値**と言います。テンプレートでは、`include/config.h` に次のように決めています。
 
 ```cpp title="include/config.h"
-// 知らせる範囲（章「しきい値で知らせる」）
+// 知らせる範囲（第14章）
 #define TEMPERATURE_LOW 18.0f   // これ以下で「寒い」
 #define TEMPERATURE_HIGH 28.0f  // これ以上で「暑い」
 #define HUMIDITY_LOW 40.0f      // これ以下で「乾燥」
@@ -46,7 +46,7 @@ sidebar:
 知らせの種類は、`include/iot.h` で決めています。
 
 ```cpp title="include/iot.h（抜粋）"
-// 知らせの種類（章「しきい値で知らせる」）
+// 知らせの種類（第14章）
 enum class Alert { None, Dry, Humid, Cold, Hot };
 ```
 
@@ -58,7 +58,7 @@ enum class Alert { None, Dry, Humid, Cold, Hot };
 | `Alert::Cold` | 寒い | 寒くなっています。暖かくしましょう |
 | `Alert::Hot` | 暑い | 暑くなっています。熱中症に注意 |
 
-`enum class` は、決まった値のどれか1つをとる型です。章「画面とボタン」の `ButtonAction` と同じです。
+`enum class` は、決まった値のどれか1つをとる型です。第6章の `ButtonAction` と同じです。
 
 ### judgeAlert の約束
 
@@ -229,7 +229,7 @@ Alert judgeAlert(const Reading& reading, Alert current) {
 
 確かめたら、`HUMIDITY_HIGH` を `60.0f` に戻して、もう一度書き込んでおきましょう。
 
-お知らせ欄は、知らせがなければ何も出なくなります。章「電池で動かす」で書く `sleepUntilNext` は、電池で動かす設定にしたときにだけ呼ばれるので、今はまだ「まだ書いていません」とは出ません。
+お知らせ欄は、知らせがなければ何も出なくなります。第15章で書く `sleepUntilNext` は、電池で動かす設定にしたときにだけ呼ばれるので、今はまだ「まだ書いていません」とは出ません。
 
 ---
 
@@ -245,7 +245,7 @@ Alert judgeAlert(const Reading& reading, Alert current) {
 
 音は、知らせが**変わったときに1回だけ**鳴らしています。知らせている間ずっと鳴らすと、うるさくて電源を切りたくなってしまいます。気づいてもらうことと、邪魔にならないことのバランスです。
 
-ダッシュボードには、章「MQTTでデータを送る」で書いた `publishReading()` が、測定値と一緒に `alert` を送っています。
+ダッシュボードには、第11章で書いた `publishReading()` が、測定値と一緒に `alert` を送っています。
 
 ```json
 {"temperature":23.4,"humidity":61.2,"pressure":1013.2,"alert":"humid","time":1797345600}
