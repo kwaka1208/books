@@ -1,5 +1,5 @@
 ---
-title: "5章 フレームワークを理解する"
+title: "第5章 フレームワークを理解する"
 chapterHeading: true
 sidebar:
   order: 500

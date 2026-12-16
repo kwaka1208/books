@@ -1,5 +1,5 @@
 ---
-title: "3章 JavaScriptでページを動かす"
+title: "第3章 JavaScriptでページを動かす"
 chapterHeading: true
 sidebar:
   order: 300

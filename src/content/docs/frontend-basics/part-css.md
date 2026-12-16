@@ -1,5 +1,5 @@
 ---
-title: "2章 CSSで見た目と動きをつける"
+title: "第2章 CSSで見た目と動きをつける"
 chapterHeading: true
 sidebar:
   order: 200

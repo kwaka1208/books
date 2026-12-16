@@ -1,5 +1,5 @@
 ---
-title: "4章 データから画面を作る"
+title: "第4章 データから画面を作る"
 chapterHeading: true
 sidebar:
   order: 400

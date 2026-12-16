@@ -1,5 +1,5 @@
 ---
-title: "1章 HTMLでページを作る"
+title: "第1章 HTMLでページを作る"
 chapterHeading: true
 sidebar:
   order: 100
