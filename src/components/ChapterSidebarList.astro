@@ -1,0 +1,188 @@
+---
+// 左メニューの目次（Starlight の SidebarSublist の代わり）
+// 章（src/utils/chapters.ts）は、章見出しのページへのリンクと、節を開け閉めする ▶ を並べて表示する
+import { Icon, Badge } from '@astrojs/starlight/components';
+import type { NavItem } from '@/utils/chapters';
+
+interface Props {
+  items: NavItem[];
+  nested?: boolean;
+}
+
+const { items, nested } = Astro.props;
+---
+
+<ul class:list={{ 'top-level': !nested }}>
+  {
+    items.map((item) => (
+      <li class:list={{ chapter: item.type === 'chapter' }}>
+        {item.type === 'link' ? (
+          <a
+            href={item.href}
+            aria-current={item.isCurrent ? 'page' : undefined}
+            class:list={[{ large: !nested }, item.attrs.class]}
+            {...item.attrs}
+          >
+            <span>{item.label}</span>
+            {item.badge && <Badge variant={item.badge.variant} class={item.badge.class} text={item.badge.text} />}
+          </a>
+        ) : item.type === 'chapter' ? (
+          <>
+            <a
+              href={item.heading.href}
+              aria-current={item.heading.isCurrent ? 'page' : undefined}
+              class:list={['chapter-link', { large: !nested }, item.heading.attrs.class]}
+              {...item.heading.attrs}
+            >
+              <span>{item.heading.label}</span>
+            </a>
+            {item.entries.length > 0 && (
+              <details open={item.hasCurrent}>
+                <summary>
+                  <span class="sr-only">{item.heading.label}の節</span>
+                  <Icon name="right-caret" class="caret" size="1.25rem" />
+                </summary>
+                {/* 開いているページの章は、いつも開いておく（前に閉じた状態を戻さない） */}
+                {!item.hasCurrent && <sl-sidebar-restore data-index={item.index} />}
+                <Astro.self items={item.entries} nested />
+              </details>
+            )}
+          </>
+        ) : (
+          <details open={item.hasCurrent || !item.collapsed}>
+            <summary class="group-summary">
+              <span class="large">{item.label}</span>
+              <Icon name="right-caret" class="caret" size="1.25rem" />
+            </summary>
+            {!item.hasCurrent && <sl-sidebar-restore data-index={item.index} />}
+            <Astro.self items={item.entries} nested />
+          </details>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* 見た目は Starlight の SidebarSublist にそろえる */
+  ul {
+    --sl-sidebar-item-padding-inline: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    overflow-wrap: anywhere;
+  }
+  ul ul li {
+    margin-inline-start: var(--sl-sidebar-item-padding-inline);
+    border-inline-start: 1px solid var(--sl-color-hairline-light);
+    padding-inline-start: var(--sl-sidebar-item-padding-inline);
+  }
+  .large {
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .top-level > li + li {
+    margin-top: 0.75rem;
+  }
+  a {
+    display: block;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    padding: 0.3em var(--sl-sidebar-item-padding-inline);
+    line-height: 1.4;
+  }
+  a:hover,
+  a:focus {
+    color: var(--sl-color-white);
+  }
+  [aria-current='page'],
+  [aria-current='page']:hover,
+  [aria-current='page']:focus {
+    font-weight: 600;
+    color: var(--sl-color-text-invert);
+    background-color: var(--sl-color-text-accent);
+  }
+  a > *:not(:last-child) {
+    margin-inline-end: 0.25em;
+  }
+  summary {
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+  summary::marker,
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .caret {
+    flex-shrink: 0;
+    transition: transform 0.2s ease-in-out;
+  }
+  [open] > summary .caret {
+    transform: rotateZ(90deg);
+  }
+
+  /* 章: 章の名前はリンク、右端の ▶ で節を開け閉めする */
+  .chapter {
+    position: relative;
+  }
+  .chapter-link {
+    padding-inline-end: 2rem;
+  }
+  .chapter > details > summary {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    padding-block: 0.3em;
+    border-radius: 0.25rem;
+    color: var(--sl-color-gray-3);
+    line-height: 1.4;
+  }
+  /* ▶ の高さを、章の名前の1行目にそろえる */
+  .top-level > .chapter > details > summary {
+    font-size: var(--sl-text-lg);
+  }
+  .chapter > details > summary:hover {
+    color: var(--sl-color-white);
+  }
+  .chapter > a[aria-current='page'] + details > summary {
+    color: var(--sl-color-text-invert);
+  }
+  .chapter > details > ul {
+    margin-top: 0.25rem;
+  }
+
+  /* フォルダから自動で作られるグループ（Starlight と同じ） */
+  .group-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2em var(--sl-sidebar-item-padding-inline);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 50rem) {
+    .top-level > li + li {
+      margin-top: 0.5rem;
+    }
+    .large,
+    .top-level > .chapter > details > summary {
+      font-size: var(--sl-text-base);
+    }
+    a {
+      font-size: var(--sl-text-sm);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      transition: none;
+    }
+  }
+</style>

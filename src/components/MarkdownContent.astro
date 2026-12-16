@@ -1,0 +1,60 @@
+---
+// 本文（Starlight の MarkdownContent を置き換えている）
+// 章見出しのページ（chapterHeading: true）では、本文の下にその章の節の一覧を自動で入れる（src/utils/chapters.ts）
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { LinkCard } from '@astrojs/starlight/components';
+import { getEntry } from 'astro:content';
+import { chapterLinks, groupByChapter, hrefToId } from '@/utils/chapters';
+import { chapterDescription, findBook } from '@/utils/seo';
+
+const route = Astro.locals.starlightRoute;
+let sections: { href: string; title: string; description: string }[] = [];
+
+if (route.entry.data.chapterHeading) {
+  const items = await groupByChapter(route.sidebar);
+  const find = (list: typeof items): (typeof items)[number] | undefined => {
+    for (const item of list) {
+      if (item.type === 'chapter' && item.heading.isCurrent) return item;
+      if (item.type !== 'link') {
+        const found = find(item.entries);
+        if (found) return found;
+      }
+    }
+  };
+  const chapter = find(items);
+  const book = findBook(route.id);
+  if (chapter?.type === 'chapter' && book) {
+    sections = await Promise.all(
+      chapterLinks(chapter.entries).map(async (link) => {
+        const entry = await getEntry('docs', hrefToId(link.href));
+        return {
+          href: link.href,
+          title: entry?.data.title ?? link.label,
+          description: entry ? chapterDescription(book, entry) : '',
+        };
+      }),
+    );
+  }
+}
+---
+
+<Default>
+  <slot />
+  {
+    sections.length > 0 && (
+      <nav class="chapter-sections" aria-label="この章の節">
+        {sections.map((s) => (
+          <LinkCard href={s.href} title={s.title} description={s.description} />
+        ))}
+      </nav>
+    )
+  }
+</Default>
+
+<style>
+  .chapter-sections {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+</style>
