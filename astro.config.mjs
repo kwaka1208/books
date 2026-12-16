@@ -34,6 +34,8 @@ export default defineConfig({
         Sidebar: './src/components/Sidebar.astro',
         // 章見出しのページの本文の下に、その章の節の一覧を入れる
         MarkdownContent: './src/components/MarkdownContent.astro',
+        // ページ送りのボタンは「前へ」「次へ」の文字を外し、矢印と章タイトルだけにする
+        Pagination: './src/components/Pagination.astro',
       },
       plugins: [
         // 本ごとにサイドバーを切り替える
