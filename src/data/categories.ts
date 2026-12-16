@@ -16,6 +16,12 @@ export const CATEGORIES: Category[] = [
     books: ['frontend-basics', 'react-2048-tutorial', 'astro-website-tutorial', 'geolocation-stamp-rally', 'nodejs-intro'],
   },
   {
+    id: 'cloud',
+    label: 'クラウド',
+    description: 'Google CloudやFirebaseを使って、作ったアプリをクラウドにつなぎます。',
+    books: ['firebase-hondana'],
+  },
+  {
     id: 'python',
     label: 'Pythonではじめるプログラミング',
     description: '身近な題材やゲームを通して、プログラミングの考え方を身につけます。',

@@ -14,6 +14,19 @@
     "chapters": 5
   },
   {
+    "slug": "firebase-hondana",
+    "title": "「ほんだな」をクラウドにつなぐ Firebase入門",
+    "published": false,
+    "summary": "読書記録アプリ「ほんだな」をFirebaseにつなぎながら、クラウドを使ったWebアプリの作り方を学ぶ入門書です。Googleアカウントでのログイン、Cloud Firestoreへのデータの保存とリアルタイムの同期、セキュリティルールによるデータの保護、Firebase Hostingでの公開までを、無料のプランだけで解説します。",
+    "topics": [
+      "firebase",
+      "googlecloud",
+      "javascript",
+      "web開発"
+    ],
+    "chapters": 6
+  },
+  {
     "slug": "react-2048-tutorial",
     "title": "「2048」ゲーム開発ではじめる　React.js + TypeScript",
     "published": true,
