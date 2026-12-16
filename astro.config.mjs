@@ -25,8 +25,12 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       // ページごとに OGP 画像を設定する
       routeMiddleware: './src/routeData.ts',
-      // 左メニューは読んでいる本の目次だけにする
-      components: { Sidebar: './src/components/Sidebar.astro' },
+      components: {
+        // 左メニューは読んでいる本の目次だけにし、章ごとに節を開け閉めできるようにする
+        Sidebar: './src/components/Sidebar.astro',
+        // 章見出しのページの本文の下に、その章の節の一覧を入れる
+        MarkdownContent: './src/components/MarkdownContent.astro',
+      },
       plugins: [
         // 本ごとにサイドバーを切り替える
         starlightSidebarTopics(

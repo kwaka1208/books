@@ -1,13 +1,18 @@
 ---
 // 本のページの左メニュー: 他の本へのリンクは出さず、いま読んでいる本の目次だけを表示する
 // （starlight-sidebar-topics の Sidebar を置き換えている）
-import Default from '@astrojs/starlight/components/Sidebar.astro';
+// 目次は章ごとにまとめ、章の節を開け閉めできるようにする（src/utils/chapters.ts）
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import ChapterSidebarList from '@/components/ChapterSidebarList.astro';
 import CoverArt from '@/components/CoverArt.astro';
+import { groupByChapter } from '@/utils/chapters';
 
 const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics;
 const current = isPageWithTopic ? topics.find((topic) => topic.isCurrent) : undefined;
 // 本のスラッグ（URL の最初の部分。例: /astro-website-tutorial/setup/ → astro-website-tutorial）
 const slug = Astro.locals.starlightRoute.id.split('/')[0];
+const items = await groupByChapter(Astro.locals.starlightRoute.sidebar);
 ---
 
 {
@@ -18,7 +23,8 @@ const slug = Astro.locals.starlightRoute.id.split('/')[0];
     </a>
   )
 }
-<Default><slot /></Default>
+<SidebarPersister><ChapterSidebarList items={items} /></SidebarPersister>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
 
 <style>
   .book-title {
