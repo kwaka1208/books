@@ -1,5 +1,5 @@
 ---
-title: "ブログの土台：Content Collections"
+title: "第6章 ブログの土台：Content Collections"
 sidebar:
   order: 7
 ---

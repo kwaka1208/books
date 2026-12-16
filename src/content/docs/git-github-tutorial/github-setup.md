@@ -1,5 +1,5 @@
 ---
-title: "GitHubのアカウントとSSH鍵の準備"
+title: "第8章 GitHubのアカウントとSSH鍵の準備"
 sidebar:
   order: 9
 ---

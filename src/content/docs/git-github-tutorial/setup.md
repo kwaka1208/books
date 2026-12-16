@@ -1,5 +1,5 @@
 ---
-title: "Gitの準備と初期設定"
+title: "第2章 Gitの準備と初期設定"
 sidebar:
   order: 3
 ---

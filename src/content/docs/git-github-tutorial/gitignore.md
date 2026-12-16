@@ -1,5 +1,5 @@
 ---
-title: "記録しないファイルを決める（.gitignore）"
+title: "第7章 記録しないファイルを決める（.gitignore）"
 sidebar:
   order: 8
 ---

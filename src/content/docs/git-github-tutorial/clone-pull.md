@@ -1,5 +1,5 @@
 ---
-title: "取ってくる（clone・fetch・pull）"
+title: "第10章 取ってくる（clone・fetch・pull）"
 sidebar:
   order: 11
 ---

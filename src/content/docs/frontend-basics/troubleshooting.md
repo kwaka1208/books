@@ -1,5 +1,5 @@
 ---
-title: "24章 付録：困ったときは"
+title: "第24章 付録：困ったときは"
 sidebar:
   order: 24
 ---
@@ -27,7 +27,7 @@ sidebar:
 | 症状 | 原因と対処 |
 |---|---|
 | まったく効かない | `<link rel="stylesheet" href="style.css">` のファイル名と、実際のファイル名が同じか確かめます |
-| 一部だけ効かない | 開発者ツールの「Elements」タブで要素を選び、「Styles」を見ます。線が引かれていれば、別の指定に負けています（9章）。指定自体が出てこなければ、セレクターかクラス名がまちがっています |
+| 一部だけ効かない | 開発者ツールの「Elements」タブで要素を選び、「Styles」を見ます。線が引かれていれば、別の指定に負けています（第9章）。指定自体が出てこなければ、セレクターかクラス名がまちがっています |
 | `{` や `}` のあとが全部効かない | `{ }` の数が合っていないか、`;` が抜けています。VS Code で、効かなくなった行の少し上を確かめます |
 | 色が変わらない | `var(--color-primary)` の変数名に打ちまちがいがないか確かめます |
 
@@ -40,10 +40,10 @@ sidebar:
 | `Uncaught ReferenceError: xxx is not defined` | `xxx` という名前が見つからない。打ちまちがいか、作る前に使っています |
 | `Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')` | `querySelector` で要素が見つからず、`null` になっています。セレクターの名前と、HTML の `id` や `class` が合っているか確かめます。`<script>` に `defer` がついているかも確かめます |
 | `Uncaught SyntaxError: Unexpected token` | 書き方のまちがい。カッコ `( )`、`{ }`、`[ ]` の数が合っているか、`` ` `` や `"` の閉じ忘れがないか確かめます |
-| `Uncaught SyntaxError: Cannot use import statement outside a module` | `import` を使うファイルを、`type="module"` なしで読み込んでいます（19章） |
-| `The requested module './xxx.js' does not provide an export named 'yyy'` | `xxx.js` の `yyy` に `export` がついていないか、名前がちがいます（19章） |
+| `Uncaught SyntaxError: Cannot use import statement outside a module` | `import` を使うファイルを、`type="module"` なしで読み込んでいます（第19章） |
+| `The requested module './xxx.js' does not provide an export named 'yyy'` | `xxx.js` の `yyy` に `export` がついていないか、名前がちがいます（第19章） |
 | `Failed to load resource: the server responded with a status of 404` | ファイルが見つかりません。`src` や `fetch` に書いたファイル名と場所を確かめます |
-| `Access to fetch at 'file:///...' has been blocked by CORS policy` | HTML ファイルをダブルクリックで開いています。教材サーバー経由（`http://localhost:8080/...`）で開きます（2章） |
+| `Access to fetch at 'file:///...' has been blocked by CORS policy` | HTML ファイルをダブルクリックで開いています。教材サーバー経由（`http://localhost:8080/...`）で開きます（第2章） |
 
 エラーが出ないのに動かないときは、処理の途中に `console.log` を書いて、どこまで実行されているか、変数に何が入っているかを確かめます。
 
@@ -63,9 +63,9 @@ form.addEventListener("submit", (event) => {
 |---|---|
 | 本が二重に表示される・おかしなデータが残っている | 保存されたデータが壊れています。「このページについて」の「最初のデータに戻す」を押します |
 | 「最初のデータに戻す」ボタンがない章で、保存データを消したい | 開発者ツールの「Application」タブ →「Local Storage」→ `http://localhost:8080` を選び、`hondana-books` を右クリックして削除します |
-| `books.json` を書き換えても反映されない | ブラウザに保存されたデータが優先されます（18章）。「最初のデータに戻す」を押します |
+| `books.json` を書き換えても反映されない | ブラウザに保存されたデータが優先されます（第18章）。「最初のデータに戻す」を押します |
 | 「データを読み込めませんでした（404）」 | `data/books.json` の場所かファイル名がちがいます |
-| JSON を書き換えたらエラーになった | JSON は書き方が厳しい形式です。最後の項目のあとの `,`、`'` の使用、コメントがないか確かめます（18章） |
+| JSON を書き換えたらエラーになった | JSON は書き方が厳しい形式です。最後の項目のあとの `,`、`'` の使用、コメントがないか確かめます（第18章） |
 
 ## Codespaces
 

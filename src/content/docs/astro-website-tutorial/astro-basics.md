@@ -1,5 +1,5 @@
 ---
-title: "Astroファイルとコンポーネントの基本"
+title: "第2章 Astroファイルとコンポーネントの基本"
 sidebar:
   order: 3
 ---

@@ -1,5 +1,5 @@
 ---
-title: "履歴を見る（log と diff）"
+title: "第5章 履歴を見る（log と diff）"
 sidebar:
   order: 6
 ---
