@@ -1,8 +1,8 @@
 ---
-title: "Python のインストール"
+title: "2-3 Python のインストール"
 description: "Windows・WSL / Linux・macOSのそれぞれで、Pythonをインストールしてバージョンを確認する方法を解説します。"
 sidebar:
-  order: 8
+  order: 203
 ---
 
 ## Windows (PowerShell)

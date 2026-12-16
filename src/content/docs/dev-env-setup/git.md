@@ -1,7 +1,7 @@
 ---
-title: "Git のインストール"
+title: "2-1 Git のインストール"
 sidebar:
-  order: 6
+  order: 201
 ---
 
 Git は、コードの変更履歴を記録するためのツールです。
@@ -45,7 +45,7 @@ sudo apt install git -y
 ```
 
 ## macOS
-前章でインストールした Homebrew を使います。
+1-4でインストールした Homebrew を使います。
 
 ```bash
 brew install git

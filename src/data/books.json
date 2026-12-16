@@ -120,7 +120,7 @@
       "git",
       "環境構築"
     ],
-    "chapters": 16
+    "chapters": 4
   },
   {
     "slug": "janken-algorithm",
@@ -132,7 +132,7 @@
       "algorithm",
       "初心者向け"
     ],
-    "chapters": 10
+    "chapters": 3
   },
   {
     "slug": "pygame-programming",

@@ -1,7 +1,7 @@
 ---
-title: "PowerShell 7 のインストール (Windowsのみ)"
+title: "1-2 PowerShell 7 のインストール (Windowsのみ)"
 sidebar:
-  order: 3
+  order: 102
 ---
 
 Windows には標準で **Windows PowerShell 5.1** が搭載されていますが、本書では最新の **PowerShell 7** を使用することを推奨します。

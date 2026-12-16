@@ -176,7 +176,7 @@ Serial.printf("温度は %.1f 度です\n", temperature);
 使い方は2通りあります。
 
 - **見比べる**: 自分の `src/iot.cpp` と、`answers/<節>/iot.cpp` を見比べる。VS Code では、エクスプローラーで2つのファイルを選び、右クリックで **Compare Selected**（選択項目の比較）を選ぶと、違うところが色分けされる
-- **追いつく**: どうしても動かないとき、ワークショップで遅れたときは、`answers/<節>/iot.cpp` を `src/iot.cpp` に、`answers/<節>/iot.js` を `dashboard/iot.js` に上書きコピーする。その節を書き終えた状態から、次の章に進める
+- **追いつく**: どうしても動かないとき、ワークショップで遅れたときは、`answers/<節>/iot.cpp` を `src/iot.cpp` に、`answers/<節>/iot.js` を `dashboard/iot.js` に上書きコピーする。その節を書き終えた状態から、次の節に進める
 
 ただし、`config.h` と `secrets.h`（3-1で作る）は、`answers/` に入っていません。これらは自分の設定なので、上書きされずに残ります。
 

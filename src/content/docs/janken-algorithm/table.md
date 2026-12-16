@@ -1,7 +1,8 @@
 ---
-title: "表で整理するとバグが減る"
+title: "おわりに・表で整理するとバグが減る"
+chapterHeading: true
 sidebar:
-  order: 10
+  order: 800
 next: false
 ---
 

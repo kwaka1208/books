@@ -1,7 +1,7 @@
 ---
-title: "Homebrew のインストール (macOSのみ)"
+title: "1-4 Homebrew のインストール (macOSのみ)"
 sidebar:
-  order: 5
+  order: 104
 ---
 
 macOS で開発を行う場合、パッケージ管理ツール **Homebrew** を使うとツールのインストールや更新が簡単になります。
@@ -36,4 +36,4 @@ Homebrew は macOS 向けのパッケージ管理ツールです。`brew install
 brew --version
 ```
 
-バージョン番号が表示されればインストール完了です。以降の章では `brew install` コマンドを使ってツールをインストールします。
+バージョン番号が表示されればインストール完了です。第2章では `brew install` コマンドを使ってツールをインストールします。

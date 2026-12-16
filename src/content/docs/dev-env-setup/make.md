@@ -1,7 +1,7 @@
 ---
-title: "make コマンドの使い方"
+title: "4-3 make コマンドの使い方"
 sidebar:
-  order: 15
+  order: 403
 ---
 
 **make** は、定型的な作業をコマンド一発で実行できるようにするタスクランナーです。もともとはソースコードのコンパイル自動化のために作られたツールですが、現在はサーバーの起動、テストの実行、ファイルの生成など、あらゆる繰り返し作業の自動化に広く使われています。
@@ -22,7 +22,7 @@ Windows には `make` が標準搭載されていないため、別途インス�
 winget install GnuWin32.Make
 ```
 
-インストール後、`C:\Program Files (x86)\GnuWin32\bin` を PATH に追加してください（PATH の追加方法は前章を参照）。
+インストール後、`C:\Program Files (x86)\GnuWin32\bin` を PATH に追加してください（PATH の追加方法は4-2を参照）。
 
 **Chocolatey を使う方法**
 

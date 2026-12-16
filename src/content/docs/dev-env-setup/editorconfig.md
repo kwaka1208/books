@@ -1,7 +1,7 @@
 ---
-title: "EditorConfig の設定"
+title: "4-1 EditorConfig の設定"
 sidebar:
-  order: 13
+  order: 401
 ---
 
 **[EditorConfig](https://editorconfig.org/)** は、エディタやIDEに関係なく、プロジェクト内のコードスタイル（インデントの種類や文字コードなど）を統一するためのツールです。プロジェクトのルートに **`.editorconfig`** というファイルを置くだけで機能します。VS Code、JetBrains IDE、Vim など多くのエディタが対応しており、チームで開発する際に「インデントがバラバラ」「改行コードが混在する」といった問題を防ぐことができます。

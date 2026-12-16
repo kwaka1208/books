@@ -1,7 +1,7 @@
 ---
-title: "Git で複数の SSH キーを使い分ける"
+title: "3-2 Git で複数の SSH キーを使い分ける"
 sidebar:
-  order: 11
+  order: 302
 ---
 
 GitHub の個人アカウントと仕事用アカウントを使い分けたり、GitHub と GitLab を併用する場合は、SSH の設定ファイルでキーを切り替えます。

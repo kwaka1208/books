@@ -1,7 +1,7 @@
 ---
-title: "Node.js のインストール"
+title: "2-2 Node.js のインストール"
 sidebar:
-  order: 7
+  order: 202
 ---
 
 Node.js のバージョン管理ツール **fnm (Fast Node Manager)** を使用する方法を紹介します。
@@ -33,7 +33,7 @@ eval "$(fnm env --use-on-cd)"
 ```
 
 ### macOS
-前章でインストールした Homebrew を使います。
+1-4でインストールした Homebrew を使います。
 ```bash
 brew install fnm
 ```

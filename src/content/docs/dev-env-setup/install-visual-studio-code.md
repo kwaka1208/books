@@ -1,10 +1,9 @@
 ---
-title: "Visual Studio Codeのインストール"
+title: "2-5 Visual Studio Codeのインストール"
 sidebar:
-  order: 16
-next: false
+  order: 205
 ---
-この章では、Microsoft社が提供するテキストエディタ、Visual Studio Code（以下、VS Code）のインストールと日本語化の手順について説明します。
+この節では、Microsoft社が提供するテキストエディタ、Visual Studio Code（以下、VS Code）のインストールと日本語化の手順について説明します。
 
 テキストエディタには多くの選択肢がありますが、VS Code は世界中で広く使われており、ネット上の情報も豊富なため、困ったときに解決策を見つけやすいのが大きな強みです。
 

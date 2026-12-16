@@ -1,7 +1,7 @@
 ---
-title: "WSL のインストール (Windowsのみ)"
+title: "1-3 WSL のインストール (Windowsのみ)"
 sidebar:
-  order: 4
+  order: 103
 ---
 
 Windows で開発を行う場合、Linux 環境を直接実行できる **WSL (Windows Subsystem for Linux)** を利用するのが非常に便利です。

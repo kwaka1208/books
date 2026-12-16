@@ -1,7 +1,7 @@
 ---
-title: "SSH キーペアの作成"
+title: "3-1 SSH キーペアの作成"
 sidebar:
-  order: 10
+  order: 301
 ---
 
 GitHub などのサービスに SSH で接続するには、**SSH キーペア**（秘密鍵と公開鍵のペア）が必要です。
