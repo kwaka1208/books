@@ -1,5 +1,5 @@
 ---
-title: "3章 Googleでログインする"
+title: "第3章 Googleでログインする"
 chapterHeading: true
 sidebar:
   order: 300

@@ -1,5 +1,5 @@
 ---
-title: "6章 仕上げて公開する"
+title: "第6章 仕上げて公開する"
 chapterHeading: true
 sidebar:
   order: 600

@@ -1,5 +1,5 @@
 ---
-title: "4章 本をクラウドに保存する"
+title: "第4章 本をクラウドに保存する"
 chapterHeading: true
 sidebar:
   order: 400

@@ -1,5 +1,5 @@
 ---
-title: "2章 まず公開する"
+title: "第2章 まず公開する"
 chapterHeading: true
 sidebar:
   order: 200

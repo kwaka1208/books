@@ -1,5 +1,5 @@
 ---
-title: "1章 準備する"
+title: "第1章 準備する"
 chapterHeading: true
 sidebar:
   order: 100

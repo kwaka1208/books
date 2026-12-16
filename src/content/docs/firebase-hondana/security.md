@@ -1,5 +1,5 @@
 ---
-title: "5章 本棚を守る"
+title: "第5章 本棚を守る"
 chapterHeading: true
 sidebar:
   order: 500
