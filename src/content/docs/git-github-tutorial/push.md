@@ -1,5 +1,5 @@
 ---
-title: "GitHubに公開する（remote と push）"
+title: "第9章 GitHubに公開する（remote と push）"
 sidebar:
   order: 10
 ---

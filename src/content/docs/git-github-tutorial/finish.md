@@ -1,5 +1,5 @@
 ---
-title: "おわりに・次のステップ"
+title: "第16章 おわりに・次のステップ"
 sidebar:
   order: 17
 next: false

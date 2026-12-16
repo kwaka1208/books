@@ -1,5 +1,5 @@
 ---
-title: "やり直す（restore・amend・reset・revert）"
+title: "第6章 やり直す（restore・amend・reset・revert）"
 sidebar:
   order: 7
 ---

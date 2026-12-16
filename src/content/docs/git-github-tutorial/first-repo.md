@@ -1,5 +1,5 @@
 ---
-title: "リポジトリを作る"
+title: "第3章 リポジトリを作る"
 sidebar:
   order: 4
 ---
