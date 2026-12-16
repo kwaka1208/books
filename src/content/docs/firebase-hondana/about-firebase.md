@@ -6,7 +6,7 @@ sidebar:
 
 Firebaseは、アプリに必要なサーバー側の仕組みを、まとめて貸してくれるサービスです。自分でサーバーを用意しなくても、ログインやデータの保存ができるようになります。
 
-<!-- 執筆メモ: Hosting / Authentication / Firestore の3つ。Spark（無料）とBlaze（従量課金）。StorageとCloud FunctionsはBlazeが必要なので6章で紹介だけ。 -->
+<!-- 執筆メモ: Hosting / Authentication / Firestore の3つ。Spark（無料）とBlaze（従量課金）。StorageとCloud FunctionsはBlazeが必要なので第6章で紹介だけ。 -->
 
 ## サーバーを持たずにアプリを作る
 
