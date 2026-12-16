@@ -8,10 +8,11 @@ import { publishedBooks as books } from '@/utils/seo';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const bySlug = new Map(books.map((book) => [book.slug, book]));
 
+// 公開中の本が1冊もないカテゴリーは出さない
 const sections = CATEGORIES.map((category) => ({
   ...category,
   books: category.books.flatMap((slug) => bySlug.get(slug) ?? []),
-}));
+})).filter((section) => section.books.length > 0);
 // どのカテゴリーにも入っていない本は「その他」にまとめる
 const listed = new Set(CATEGORIES.flatMap((category) => category.books));
 const others = books.filter((book) => !listed.has(book.slug));

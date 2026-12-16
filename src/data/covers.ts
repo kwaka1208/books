@@ -35,6 +35,12 @@ export const COVERS: Record<string, Cover> = {
     title: ['{HTML} / {CSS} /', 'JavaScript'],
     color: 'aqua',
   },
+  'firebase-hondana': {
+    label: 'ENGINEERING',
+    kicker: '「ほんだな」をクラウドにつなぐ',
+    title: ['{Firebase}', '入門'],
+    color: 'peach',
+  },
   'react-2048-tutorial': {
     label: 'ENGINEERING',
     kicker: '「2048」ゲーム開発ではじめる',
