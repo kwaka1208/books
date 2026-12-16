@@ -1,12 +1,12 @@
 ---
-title: "第23章 技術解説：フレームワークは何をしてくれるのか"
+title: "5-2 技術解説：フレームワークは何をしてくれるのか"
 sidebar:
-  order: 23
+  order: 502
 ---
 
-最後の章では、React と Vue で「ほんだな」の小さな版を作ったサンプルを見ながら、フレームワークが何をしてくれるのかを、ここまで自分で作ってきた仕組みと対応させて説明します。
+最後の節では、React と Vue で「ほんだな」の小さな版を作ったサンプルを見ながら、フレームワークが何をしてくれるのかを、ここまで自分で作ってきた仕組みと対応させて説明します。
 
-この章のサンプル：`examples/frameworks/react.html`、`examples/frameworks/vue.html`
+この節のサンプル：`examples/frameworks/react.html`、`examples/frameworks/vue.html`
 
 ## フレームワークとは
 
@@ -18,11 +18,11 @@ sidebar:
 | Vue | HTML に近い「テンプレート」で画面を書く。日本でも人気が高い |
 | Svelte | 書いたコードを、事前に効率のよい命令的なコードに変換する |
 
-どれも、第20章・第21章で作った「state を変えたら、画面がそれに合わせて作り直される」という考え方が土台にあります。
+どれも、4-5・4-6で作った「state を変えたら、画面がそれに合わせて作り直される」という考え方が土台にあります。
 
 ## 「ほんだな」を React で書く
 
-教材の `examples/frameworks/react.html` を開いてみてください。第21章の「ほんだな」から、追加・絞り込み・読んだの切り替えだけを取り出して、React で作ったものです。
+教材の `examples/frameworks/react.html` を開いてみてください。4-6の「ほんだな」から、追加・絞り込み・読んだの切り替えだけを取り出して、React で作ったものです。
 
 ![React版の「ほんだな」](../../../assets/images/frontend-basics/23-react.png)
 
@@ -45,10 +45,10 @@ function BookCard({ book, onToggle }) {
 }
 ```
 
-第19章で作った `BookCard` と見比べてみてください。
+4-4で作った `BookCard` と見比べてみてください。
 
 ```js
-// 第19章〜第21章で作った BookCard（一部）
+// 4-4〜4-6で作った BookCard（一部）
 export function BookCard({ book }) {
   const isDone = book.status === "done";
   return `
@@ -88,30 +88,30 @@ function App() {
 }
 ```
 
-`toggle` の中身は、第20章の `toggleBook` とほぼ同じです。`visibleBooks` は第21章の `getVisibleBooks`、最後の条件分岐は第21章の `BookListArea` にあたります。
+`toggle` の中身は、4-5の `toggleBook` とほぼ同じです。`visibleBooks` は4-6の `getVisibleBooks`、最後の条件分岐は4-6の `BookListArea` にあたります。
 
 ## 自分で作った仕組みとの対応
 
 ここまで作ってきた仕組みは、React や Vue では次のように呼ばれます。
 
-| この本で作ったもの | React | Vue | 章 |
+| この本で作ったもの | React | Vue | 節 |
 |---|---|---|---|
-| 部品の関数（`BookCard`） | コンポーネント | コンポーネント | 第19章 |
-| 部品に渡すデータ（`{ book }`） | props | props | 第19章 |
-| `state` と `setState` | `useState` | `ref`、`reactive` | 第20章 |
-| `render()` を呼ぶこと | 自動（state が変わると React が描き直す） | 自動（データが変わると Vue が描き直す） | 第20章 |
-| `map` で一覧を作る | `map` と `key` | `v-for` と `:key` | 第17章 |
-| 条件で表示を切り替える | `? :` や `&&` | `v-if` / `v-else` | 第21章 |
-| state から計算する値（`getVisibleBooks`） | ふつうの変数、`useMemo` | `computed` | 第21章 |
-| イベントの委任と `data-` 属性 | `onClick={...}` | `@click="..."` | 第20章 |
-| `escapeHTML` | 自動 | 自動 | 第17章 |
-| `import` / `export` でファイルを分ける | 同じ | 同じ（`.vue` ファイル） | 第19章 |
+| 部品の関数（`BookCard`） | コンポーネント | コンポーネント | 4-4 |
+| 部品に渡すデータ（`{ book }`） | props | props | 4-4 |
+| `state` と `setState` | `useState` | `ref`、`reactive` | 4-5 |
+| `render()` を呼ぶこと | 自動（state が変わると React が描き直す） | 自動（データが変わると Vue が描き直す） | 4-5 |
+| `map` で一覧を作る | `map` と `key` | `v-for` と `:key` | 4-2 |
+| 条件で表示を切り替える | `? :` や `&&` | `v-if` / `v-else` | 4-6 |
+| state から計算する値（`getVisibleBooks`） | ふつうの変数、`useMemo` | `computed` | 4-6 |
+| イベントの委任と `data-` 属性 | `onClick={...}` | `@click="..."` | 4-5 |
+| `escapeHTML` | 自動 | 自動 | 4-2 |
+| `import` / `export` でファイルを分ける | 同じ | 同じ（`.vue` ファイル） | 4-4 |
 
 この本を最後まで進めた人は、この表の左の列を、すべて自分の手で作ったことになります。React や Vue を学ぶときは、新しいことを覚えるというより、「あれを、この書き方で書くのか」と対応づけていけるはずです。
 
 ## フレームワークが解決してくれること
 
-第22章で挙げた「自作の仕組みに残っている問題」を、フレームワークがどう解決しているかを見てみましょう。
+5-1で挙げた「自作の仕組みに残っている問題」を、フレームワークがどう解決しているかを見てみましょう。
 
 ### 問題1・2：作り直すと操作が消える、変わっていない部分まで作り直す
 
@@ -171,7 +171,7 @@ React の `useState` や Vue の `ref` は、部品ごとに使えます。読�
 | 状態が多く、画面がデータに合わせて複雑に変わるアプリ | フレームワークを使う |
 | 複数人で、長い期間かけて育てるアプリ | フレームワークを使う。決まりごとがあることで、チームで書き方をそろえやすい |
 
-第4章の `popover` や、第8章の `:has()` で見たように、HTML と CSS だけでできることは年々増えています。「まずは HTML と CSS でできないか考え、足りないところを JavaScript で補い、それでも複雑になったらフレームワークを使う」という順番で考えると、作るものに合った道具を選べます。
+1-2の `popover` や、2-3の `:has()` で見たように、HTML と CSS だけでできることは年々増えています。「まずは HTML と CSS でできないか考え、足りないところを JavaScript で補い、それでも複雑になったらフレームワークを使う」という順番で考えると、作るものに合った道具を選べます。
 
 ## 次のステップ
 
