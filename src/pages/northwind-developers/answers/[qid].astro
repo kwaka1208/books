@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import Base from '@/northwind/Base.astro';
+import { BASE, inline } from '@/northwind/site';
+import { questions } from '@/northwind/forum';
+
+export async function getStaticPaths() {
+  return (await questions()).map((q) => ({ params: { qid: q.qid }, props: { q } }));
+}
+const { q } = Astro.props;
+const { Content: Question } = await render(q.question);
+const Closed = q.closed ? (await render(q.closed)).Content : null;
+// 回答はクエストの Markdown に書いた順に並べる。並べ替えると、クエストの仕掛け
+// （最初に目に入る回答が古い・まちがっている）がなくなるため
+const answers = await Promise.all(q.answers.map(async (a) => ({ a, Content: (await render(a)).Content })));
+const n = answers.length;
+---
+<Base title={`${q.question.data.title} – Northwind Answers`} section="answers">
+<p class="crumbs"><a href={`${BASE}answers/`}>Northwind Answers</a></p>
+<h1 class="q-title" set:html={inline(q.question.data.title!)} />
+{Closed && <aside class="closed"><Closed /></aside>}
+<article class="post question">
+  <div class="votes"><div class="score" aria-label="Score">{q.question.data.score}</div><div class="unit">score</div></div>
+  <div class="post-main">
+    <div class="post-body"><Question /></div>
+    <div class="tags">{q.question.data.tags.map((t) => <a class="tag" href={`${BASE}answers/?tag=${t}`}>{t}</a>)}</div>
+    <div class="post-meta">asked by <span class="user">@{q.question.data.user}</span></div>
+  </div>
+</article>
+<h2 class="answers-head">{n} Answer{n === 1 ? '' : 's'}</h2>
+{answers.map(({ a, Content }) => (
+  <article class:list={['post answer', { 'is-accepted': a.data.accepted }]}>
+    <div class="votes">
+      <div class="score" aria-label="Score">{a.data.score}</div><div class="unit">score</div>
+      {a.data.accepted && <div class="accepted" title="The asker accepted this answer">✔<span>Accepted</span></div>}
+    </div>
+    <div class="post-main">
+      <div class="post-body"><Content /></div>
+      <div class="post-meta">answered {a.data.year}</div>
+      {a.data.comments.length > 0 && (
+        <ul class="comments" aria-label="Comments">
+          {a.data.comments.map((c) => (
+            <li><span class="c-text" set:html={inline(c.text)} /> – <span class="user">@{c.user}</span> <span class="when">{c.year}</span></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </article>
+))}
+</Base>

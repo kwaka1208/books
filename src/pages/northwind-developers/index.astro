@@ -1,0 +1,16 @@
+---
+import Base from '@/northwind/Base.astro';
+import { SITE_NAME, BASE } from '@/northwind/site';
+import { questions } from '@/northwind/forum';
+import { getCollection } from 'astro:content';
+const qs = await questions();
+const libs = [...new Set((await getCollection('nwLibdocs')).map((d) => d.data.lib))].sort().reverse();
+---
+<Base title={SITE_NAME}>
+<h1>{SITE_NAME}</h1>
+<p class="lead">The place where the Northwind team finds answers.</p>
+<ul class="cards">
+  <li class="card"><a href={`${BASE}answers/`}><b>Northwind Answers</b></a><p>Our Q&amp;A forum. Search it first when you are stuck.</p><p class="post-meta">{qs.length} questions</p></li>
+  <li class="card"><a href={`${BASE}docs/`}><b>Documentation</b></a><p>Documentation for our libraries.</p><p class="post-meta">{libs.join(', ')}</p></li>
+</ul>
+</Base>

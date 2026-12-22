@@ -49,6 +49,8 @@ src/assets/images/             # 本文の画像（章から相対パスで参�
 src/components/                # 表紙（CoverArt）・表紙ページ・本の一覧・左メニュー（章ごとに開け閉め）の部品
 src/utils/chapters.ts          # 章見出しのページで、節を章ごとにまとめる（「章と節に分ける」を参照）
 src/plugins/external-links.mjs # 本文の外部リンクを新しいタブで開く（astro.config.mjs の markdown で使う）
+src/data/northwind.ts          # Northwind Developers と Rookie Quest の教員用ガイドの場所（「Northwind Developers」を参照）
+src/pages/northwind-developers/ # Northwind Developers のページ（src/northwind/ が外枠と部品、public/northwind-developers/ が見た目と検索）
 ```
 
 原稿はこのリポジトリの `src/content/docs/<本>/` を直接編集します。
@@ -97,6 +99,22 @@ sidebar:
 - 章見出しのページがない本は、これまでどおり、すべてのページを1列に並べる
 
 しくみは `src/utils/chapters.ts`（章のまとめ方）、`src/components/ChapterSidebarList.astro`（左メニュー）、`src/components/MarkdownContent.astro`（節の一覧）にあります。
+
+## Northwind Developers と Rookie Quest の教員用ガイド
+
+本「Rookie Quest」（`/rookie-quest/`）のクエストに出てくる架空の会社のサイト Northwind Developers を、`/northwind-developers/` に置いています（2026-12-22 に `kwaka1208.github.io/northwind-developers/` から移しました）。
+
+| 場所 | 中身 |
+|---|---|
+| `/northwind-developers/answers/` | Northwind Answers（Q&A フォーラム） |
+| `/northwind-developers/docs/` | ライブラリ（`phonebook`・`kitchen`）のドキュメント |
+| `/northwind-developers/staff-k7q2/` | Rookie Quest の教員用ガイド（台本・ヒント・攻略記録・解説など。答えが書かれている） |
+
+- Northwind Developers は本物の開発者向けサイトに似せるため、Starlight を使わず、独自の見た目にしています（`src/pages/northwind-developers/`・`src/northwind/`・`public/northwind-developers/`）
+- 教員用ガイドは Starlight のページです。左メニューは `astro.config.mjs` の `rookie-quest-staff` で作ります
+- 中身（`src/content/northwind/` と `src/content/docs/northwind-developers/staff-k7q2/`）は、Rookie Quest のリポジトリ（非公開）で `make site` を実行して書き出します。**このリポジトリでは直接編集しません**（書き出すたびに入れ替わります）
+- どちらもサイトマップに載せず、`noindex` を付けています。教員用ガイドは `nofollow` も付け、サイト内検索と `/llms.txt` にも載せません。どこからもリンクしません（`src/data/northwind.ts`・`src/routeData.ts`）
+- 教員用ガイドは公開リポジトリに置いているので、場所を知っていれば誰でも読めます。答えを見られることは許容しています
 
 ## SEO・AI 向けの設定
 

@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
+import { NORTHWIND_PATH, STAFF_PATH } from './src/data/northwind.ts';
 import { PREVIEW_PATH } from './src/data/preview.ts';
 import site from './src/data/site.json' with { type: 'json' };
 import { satteri } from '@astrojs/markdown-satteri';
@@ -12,9 +13,17 @@ import externalLinks from './src/plugins/external-links.mjs';
 
 // GitHub Pages に独自ドメインで公開する（ドメインは Settings → Pages の Custom domain で設定）
 // 公開前の本（books.json の published が false）のページと、確認用の一覧ページは、サイトマップに載せない
-const hidden = [...books.filter((book) => !book.published).map((book) => book.slug), PREVIEW_PATH].map(
+// Northwind Developers（Rookie Quest に出てくるサイト）と教員用ガイドも載せない（src/data/northwind.ts）
+const hidden = [...books.filter((book) => !book.published).map((book) => book.slug), PREVIEW_PATH, NORTHWIND_PATH].map(
   (path) => `/${path}/`,
 );
+
+// Rookie Quest の教員用ガイドの左メニュー（フォルダごとに開け閉めする）
+const staffSection = (label, dir) => ({
+  label,
+  collapsed: true,
+  items: [{ autogenerate: { directory: `${STAFF_PATH}/${dir}` } }],
+});
 
 export default defineConfig({
   site: site.url,
@@ -54,7 +63,22 @@ export default defineConfig({
             label: book.title,
             link: `/${book.slug}/`,
             items: [{ autogenerate: { directory: book.slug } }],
-          })),
+          })).concat({
+            id: 'rookie-quest-staff',
+            label: 'Rookie Quest 教員用ガイド',
+            link: `/${STAFF_PATH}/`,
+            items: [
+              { label: 'はじめに', link: `/${STAFF_PATH}/` },
+              { ...staffSection('クエストの概要', 'quests'), collapsed: false },
+              staffSection('進行台本', 'scripts'),
+              staffSection('ヒントカード', 'hints'),
+              staffSection('攻略記録', 'clear'),
+              staffSection('解説', 'explanations'),
+              { label: 'ルーブリック', link: `/${STAFF_PATH}/rubric/` },
+              { label: 'クエスト計画', link: `/${STAFF_PATH}/plan/` },
+              { label: '物語と世界観', link: `/${STAFF_PATH}/story/` },
+            ],
+          }),
           { exclude: ['/', '/index', `/${PREVIEW_PATH}`] },
         ),
       ],

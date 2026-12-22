@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/northwind/Base.astro';
+import { BASE } from '@/northwind/site';
+const all = await getCollection('nwLibdocs');
+const libs = [...new Set(all.map((d) => d.data.lib))].sort().reverse();
+const card = (lib: string) => {
+  const index = all.find((d) => d.data.lib === lib && d.filePath!.endsWith(`${lib}/index.md`))!;
+  const intro = (index.body ?? '').split('\n').slice(1).find((l) => l.trim() && !l.startsWith('|') && !l.startsWith('Check')) ?? '';
+  const versions = [...new Set(all.filter((d) => d.data.lib === lib).map((d) => d.filePath!.match(/\/(v\d+)\//)?.[1]).filter(Boolean))]
+    .sort((a, b) => +b!.slice(1) - +a!.slice(1));
+  return { lib, intro, versions };
+};
+---
+<Base title="Documentation – Northwind" section="docs">
+<h1>Documentation</h1>
+<p class="lead">Documentation for the libraries we use at Northwind.</p>
+<ul class="cards">
+{libs.map(card).map((c) => (
+  <li class="card"><a href={`${BASE}docs/${c.lib}/`}><b>{c.lib}</b></a><p>{c.intro}</p><p class="post-meta">Versions: {c.versions.join(', ')}</p></li>
+))}
+</ul>
+</Base>

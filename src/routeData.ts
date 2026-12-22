@@ -18,8 +18,10 @@
 // 構造化データ（JSON-LD）: 本（Book）・章（Article）・パンくずリストなど（src/utils/seo.ts）
 //
 // 公開前の本（books.json の published が false）のページには noindex を付け、サイト内検索の対象から外す
+// Rookie Quest の教員用ガイド（src/data/northwind.ts）も同じ。こちらは nofollow も付ける
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { COVERS } from '@/data/covers';
+import { STAFF_PATH } from '@/data/northwind';
 import { SITE, chapterDescription, findBook, structuredData } from '@/utils/seo';
 
 type Head = App.Locals['starlightRoute']['head'];
@@ -60,6 +62,12 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   // 公開前の本は、検索エンジンにもサイト内検索（Pagefind）にも出さない
   if (found && !found.published) {
     head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } });
+    entry.data.pagefind = false;
+  }
+
+  // Rookie Quest の教員用ガイド（答えが書かれている）は、検索エンジンにもサイト内検索にも出さない
+  if (id === STAFF_PATH || id.startsWith(`${STAFF_PATH}/`)) {
+    head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } });
     entry.data.pagefind = false;
   }
 

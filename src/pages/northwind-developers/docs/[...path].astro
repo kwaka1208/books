@@ -1,0 +1,42 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '@/northwind/Base.astro';
+import { BASE } from '@/northwind/site';
+import { route } from '@/northwind/docs';
+
+const PAGE_ORDER = ['quickstart', 'api', 'faq'];
+
+export async function getStaticPaths() {
+  const all = await getCollection('nwLibdocs');
+  return all.map((d) => ({ params: { path: route(d) }, props: { doc: d, all } }));
+}
+const { doc, all } = Astro.props;
+const lib = doc.data.lib;
+const cur = route(doc);
+const pages = all.filter((d) => d.data.lib === lib && /\/v\d+\//.test(d.filePath!));
+const versions = [...new Set(pages.map((d) => route(d).split('/')[1]))].sort((a, b) => +b.slice(1) - +a.slice(1));
+const rank = (d: CollectionEntry<'nwLibdocs'>) => {
+  const i = PAGE_ORDER.indexOf(route(d).split('/')[2]);
+  return i < 0 ? 99 : i;
+};
+const { Content } = await render(doc);
+// 古い版の注意書き（バナー）は足さない。クエストのファイルにない手がかりになるため
+---
+<Base title={`${doc.data.title} – ${lib} docs`} section="docs">
+<div class="docs">
+  <nav class="side" aria-label="Documentation">
+    <p class="side-lib"><a href={`${BASE}docs/${lib}/`}>{lib}</a></p>
+    {versions.map((v, i) => (
+      <>
+        <p class:list={['side-ver', { 'is-current': cur.split('/')[1] === v }]}>{v} <span>{i === 0 ? 'latest' : 'old'}</span></p>
+        <ul>
+          {pages.filter((d) => route(d).split('/')[1] === v).sort((a, b) => rank(a) - rank(b)).map((d) => (
+            <li><a href={`${BASE}docs/${route(d)}/`} aria-current={route(d) === cur ? 'page' : undefined}>{d.data.title.split(' (')[0]}</a></li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </nav>
+  <article class="doc"><Content /></article>
+</div>
+</Base>

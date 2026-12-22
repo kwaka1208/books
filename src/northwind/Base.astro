@@ -1,0 +1,36 @@
+---
+// Northwind Developers のページの外枠。books の Starlight とは別の、本物の開発者向けサイトに似せた見た目
+// 中身は rookie-quest の build_site.py --books が src/content/northwind/ に書き出す（直接編集しない）
+import { SITE_NAME, BASE } from '@/northwind/site';
+interface Props { title: string; section?: 'answers' | 'docs' | '' }
+const { title, section = '' } = Astro.props;
+const nav = [
+  { href: `${BASE}answers/`, label: 'Answers', key: 'answers' },
+  { href: `${BASE}docs/`, label: 'Docs', key: 'docs' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml">
+<link rel="stylesheet" href={`${BASE}style.css`}>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href={BASE}><span class="logo" aria-hidden="true">N</span>{SITE_NAME}</a>
+    <nav>{nav.map((n) => <a href={n.href} aria-current={n.key === section ? 'page' : undefined}>{n.label}</a>)}</nav>
+    <form class="top-search" action={`${BASE}answers/`} method="get" role="search">
+      <input type="search" name="q" placeholder="Search Answers…" aria-label="Search Northwind Answers">
+    </form>
+  </div>
+</header>
+<main class="wrap"><slot /></main>
+<footer class="wrap foot">Northwind is a fictional company. This site is part of a learning game.</footer>
+<slot name="scripts" />
+</body>
+</html>
