@@ -5,11 +5,14 @@ import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
+import { PREVIEW_PATH } from './src/data/preview.ts';
 import site from './src/data/site.json' with { type: 'json' };
 
 // GitHub Pages に独自ドメインで公開する（ドメインは Settings → Pages の Custom domain で設定）
-// 公開前の本（books.json の published が false）のページは、サイトマップに載せない
-const unpublished = books.filter((book) => !book.published).map((book) => `/${book.slug}/`);
+// 公開前の本（books.json の published が false）のページと、確認用の一覧ページは、サイトマップに載せない
+const hidden = [...books.filter((book) => !book.published).map((book) => book.slug), PREVIEW_PATH].map(
+  (path) => `/${path}/`,
+);
 
 export default defineConfig({
   site: site.url,
@@ -19,7 +22,7 @@ export default defineConfig({
     mermaid({ theme: 'neutral', autoTheme: true, enableLog: false }),
     // Starlight も既定でサイトマップを作るが、ここで追加すると Starlight は自分の分を作らない
     sitemap({
-      filter: (page) => !unpublished.some((path) => new URL(page).pathname.startsWith(path)),
+      filter: (page) => !hidden.some((path) => new URL(page).pathname.startsWith(path)),
     }),
     starlight({
       title: site.title,
@@ -46,7 +49,7 @@ export default defineConfig({
             link: `/${book.slug}/`,
             items: [{ autogenerate: { directory: book.slug } }],
           })),
-          { exclude: ['/', '/index'] },
+          { exclude: ['/', '/index', `/${PREVIEW_PATH}`] },
         ),
       ],
     }),

@@ -41,6 +41,8 @@ src/routeData.ts               # ページごとの <title>・説明文・OGP �
 src/utils/seo.ts               # 説明文の自動生成・構造化データ（JSON-LD）・章の一覧
 src/pages/llms.txt.ts          # AI 向けの目次 /llms.txt と、本文をまとめた /llms-full.txt
 public/robots.txt              # クローラー向けの設定（サイトマップの場所）
+src/data/preview.ts            # 下書きも含めた一覧ページ（自分の確認用）の URL を決める定数
+src/pages/[preview].astro      # 下書きも含めた一覧ページ
 src/data/categories.ts         # トップページのカテゴリー（手で編集する）
 src/styles/custom.css          # 文字サイズの段階など、サイト全体のスタイル
 src/assets/images/             # 本文の画像（章から相対パスで参照する）
@@ -60,6 +62,14 @@ src/utils/chapters.ts          # 章見出しのページで、節を章ごと�
 3. `src/data/covers.ts` に表紙の文言と色を追加する
 4. `src/data/categories.ts` のどれかのカテゴリーにスラッグを追加する
 5. `node scripts/build-og.mjs` で OGP 画像を作る
+
+## 下書きも含めた一覧ページ（確認用）
+
+公開前の本も含めて、すべての本を並べたページがあります。下書きの本には「下書き」の印が付きます。
+
+- URL は `https://books.crssrds.jp/<PREVIEW_PATH>/`。`PREVIEW_PATH` は `src/data/preview.ts` の定数で、変えて公開し直すと URL が変わる（前の URL は見られなくなる）
+- ページには `noindex, nofollow` を付け、どこからもリンクせず、サイトマップ・サイト内検索・`/llms.txt` にも載せない
+- パスワードで守っているわけではないので、URL を知っている人は誰でも見られる。このリポジトリは公開しているため、定数の値も GitHub で見られる
 
 ## 章と節に分ける
 

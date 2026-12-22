@@ -1,0 +1,33 @@
+---
+// 下書き（books.json の published が false）も含めた、すべての本の一覧ページ（自分の確認用）
+// URL は src/data/preview.ts の PREVIEW_PATH で決まる
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import BookList from '@/components/BookList.astro';
+import books from '@/data/books.json';
+import { PREVIEW_PATH } from '@/data/preview';
+
+export function getStaticPaths() {
+  if (!/^[a-z0-9-]+$/.test(PREVIEW_PATH) || books.some((book) => book.slug === PREVIEW_PATH)) {
+    throw new Error(
+      `src/data/preview.ts の PREVIEW_PATH（${PREVIEW_PATH}）は、本のスラッグと重ならない、半角の英小文字・数字・ハイフンだけの文字列にしてください`,
+    );
+  }
+  return [{ params: { preview: PREVIEW_PATH } }];
+}
+
+const drafts = books.filter((book) => !book.published).length;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'すべての本（下書きを含む）',
+    template: 'splash',
+    // サイト内検索に出さない
+    pagefind: false,
+    // 検索エンジンに出さず、このページのリンクもたどらせない
+    head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+  }}
+>
+  <p>全{books.length}冊（公開中 {books.length - drafts}冊・下書き {drafts}冊）。確認用のページです。</p>
+  <BookList drafts />
+</StarlightPage>

@@ -1,14 +1,19 @@
 ---
 // トップページの本の一覧（カテゴリーごとのセクション）
-// books.json の published が false の本は並べない
+// books.json の published が false の本は並べない。drafts を付けると、「下書き」の印を付けて並べる（src/pages/[preview].astro）
 import CoverArt from '@/components/CoverArt.astro';
 import { CATEGORIES } from '@/data/categories';
-import { publishedBooks as books } from '@/utils/seo';
+import allBooks from '@/data/books.json';
+import { publishedBooks } from '@/utils/seo';
+
+type Props = { drafts?: boolean };
+const { drafts = false } = Astro.props;
+const books = drafts ? allBooks : publishedBooks;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const bySlug = new Map(books.map((book) => [book.slug, book]));
 
-// 公開中の本が1冊もないカテゴリーは出さない
+// 並べる本が1冊もないカテゴリーは出さない
 const sections = CATEGORIES.map((category) => ({
   ...category,
   books: category.books.flatMap((slug) => bySlug.get(slug) ?? []),
@@ -44,6 +49,7 @@ if (others.length) sections.push({ id: 'others', label: 'その他', description
             <a href={`${base}/${book.slug}/`} class="card">
               <CoverArt slug={book.slug} class="cover" />
               <span class="info">
+                {!book.published && <span class="draft">下書き</span>}
                 <span class="title">{book.title}</span>
                 <span class="summary">{book.summary}</span>
                 <span class="meta">全{book.chapters}章</span>
@@ -139,6 +145,14 @@ if (others.length) sections.push({ id: 'others', label: 'その他', description
     text-wrap: balance;
   }
   .card:hover .title {
+    color: var(--sl-color-text-accent);
+  }
+  .draft {
+    align-self: flex-start;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--sl-color-text-accent);
+    border-radius: 999px;
+    font-size: var(--sl-text-xs);
     color: var(--sl-color-text-accent);
   }
   .summary {
