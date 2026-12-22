@@ -133,5 +133,3 @@ VS Code（Codespaces の画面）では、`Ctrl+Shift+F`（Mac は `Cmd+Shift+F`
 ## フラグを届ける
 
 すべてのステージに答えると、フラグ（`FLAG{...}`）が表示されます。元のリポジトリの **Issues** → **New issue** で **Submit a Flag** のフォームを選び、提出してください。
-
-クエストのバグを見つけたときは、同じところから **Bug report** で知らせてください。
