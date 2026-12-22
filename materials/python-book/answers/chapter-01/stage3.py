@@ -1,0 +1,5 @@
+print("-" * 24)
+print(" INTERN")
+print(" Name: Taro")
+print(" Team: Northwind Lunch")
+print("-" * 24)

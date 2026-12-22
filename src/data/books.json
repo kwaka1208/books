@@ -171,5 +171,16 @@
       "android"
     ],
     "chapters": 7
+  },
+  {
+    "slug": "python-book",
+    "title": "Python ブック（仮）",
+    "published": false,
+    "summary": "架空の会社 Northwind のインターン生になり、食堂の注文アプリ「Northwind Lunch」の試作品を15回で作りながら、Python の基本を学ぶ実習の本です。毎回3つのステージに取り組み、社員からの依頼を片付けていきます。",
+    "topics": [
+      "python",
+      "初心者向け"
+    ],
+    "chapters": 4
   }
 ]

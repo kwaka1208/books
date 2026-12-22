@@ -107,4 +107,10 @@ export const COVERS: Record<string, Cover> = {
     title: ['{子ども}のための', 'デジタル安全設定'],
     color: 'rose',
   },
+  'python-book': {
+    label: 'ENGINEERING',
+    kicker: 'Northwind インターン編',
+    title: ['作りながら覚える', '{Python}'],
+    color: 'sky',
+  },
 };

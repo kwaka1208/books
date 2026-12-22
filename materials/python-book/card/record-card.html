@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>インターン記録カード（Northwind Lunch）</title>
+<style>
+  /* A4 縦に1枚で印刷する。背景は白、テーマカラーは #202f55 */
+  @page { size: A4 portrait; margin: 12mm; }
+  :root { --ink: #202f55; --line: #c9cedb; --soft: #f3f5f9; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { width: 186mm; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-end;
+           border-bottom: 1.2mm solid var(--ink); padding-bottom: 3mm; }
+  .kicker { font-size: 9pt; letter-spacing: 0.2em; margin: 0; }
+  h1 { font-size: 20pt; margin: 1mm 0 0; letter-spacing: 0.05em; }
+  .name { font-size: 10pt; min-width: 70mm; }
+  .name span { display: block; border-bottom: 0.3mm solid var(--ink); height: 9mm; margin-top: 1mm; }
+  .note { font-size: 8.5pt; margin: 3mm 0 3mm; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9pt; }
+  th { background: var(--ink); color: #fff; font-weight: 600; padding: 1.8mm 1mm; }
+  td { border: 0.3mm solid var(--line); height: 12.2mm; padding: 0 2mm; }
+  td.no { text-align: center; font-weight: 700; width: 11mm; }
+  td.title { font-size: 8.5pt; line-height: 1.35; }
+  td.stamp { width: 17mm; }
+  tr.part td { background: var(--soft); height: 6mm; font-size: 8pt; font-weight: 700; letter-spacing: 0.05em; }
+  col.word { width: 30mm; }
+  footer { margin-top: 3mm; display: flex; justify-content: space-between; font-size: 8pt; }
+  .finish { border: 0.4mm solid var(--ink); width: 34mm; height: 18mm; text-align: center; padding-top: 1.5mm; }
+  @media screen { body { background: #e9ecf2; } .sheet { background: #fff; padding: 12mm; margin: 8mm auto; width: 210mm; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div>
+      <p class="kicker">NORTHWIND INTERNSHIP</p>
+      <h1>インターン記録カード</h1>
+    </div>
+    <div class="name">ニックネーム<span></span></div>
+  </header>
+  <p class="note">
+    チェックに合格すると表示される合言葉を、その回のステージの欄に書きます。ステージ1をクリアしたら、スタンプをもらいます。<br>
+    ステージ2・3の欄は、空いていてもかまいません。順位や点数はつけません。本名は書きません。
+  </p>
+  <table>
+    <colgroup><col style="width:11mm"><col><col class="word"><col class="word"><col class="word"><col style="width:17mm"></colgroup>
+    <thead>
+      <tr><th>回</th><th>題</th><th>ステージ1</th><th>ステージ2</th><th>ステージ3</th><th>スタンプ</th></tr>
+    </thead>
+    <tbody>
+      <tr class="part"><td colspan="6">第1章 メニューを出す</td></tr>
+      <tr><td class="no">1</td><td class="title">序章 インターンの前日</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">2</td><td class="title">初日</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">3</td><td class="title">メニュー表（1）</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">4</td><td class="title">メニュー表（2）</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr class="part"><td colspan="6">第2章 注文を受ける</td></tr>
+      <tr><td class="no">5</td><td class="title">注文を受ける</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">6</td><td class="title">お会計とポイント</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">7</td><td class="title">お昼のピーク</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">8</td><td class="title">中間・初めての1日営業</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr class="part"><td colspan="6">第3章 コードを整える</td></tr>
+      <tr><td class="no">9</td><td class="title">最初のレビュー（1）</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">10</td><td class="title">最初のレビュー（2）</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">11</td><td class="title">注文の記録</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">12</td><td class="title">壊しに来る人</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr class="part"><td colspan="6">第4章 仕上げる</td></tr>
+      <tr><td class="no">13</td><td class="title">売れ筋レポート</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">14</td><td class="title">引き継ぎの準備</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+      <tr><td class="no">15</td><td class="title">最終日</td><td></td><td></td><td></td><td class="stamp"></td></tr>
+    </tbody>
+  </table>
+  <footer>
+    <div>いちばん苦労した回に、印を付けておこう。</div>
+    <div class="finish">修了</div>
+  </footer>
+</div>
+</body>
+</html>
