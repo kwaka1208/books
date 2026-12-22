@@ -34,6 +34,12 @@ export const CATEGORIES: Category[] = [
     books: ['janken-algorithm', 'pygame-programming', 'python-with-webapi'],
   },
   {
+    id: 'northwind',
+    label: 'Northwind シリーズ',
+    description: '架空のソフトウェア会社 Northwind で、インターン生から新入社員へと働きながら学びます。',
+    books: ['python-book', 'rookie-quest'],
+  },
+  {
     id: 'tools',
     label: '開発環境とツール',
     description: '開発に欠かせない環境づくりと、GitやGitHubの使い方をまとめています。',

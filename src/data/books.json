@@ -182,5 +182,18 @@
       "初心者向け"
     ],
     "chapters": 4
+  },
+  {
+    "slug": "rookie-quest",
+    "title": "Rookie Quest（仮）",
+    "published": false,
+    "summary": "架空の会社 Northwind の新入社員になり、開発の現場で読み書きする文書（README、エラーメッセージ、--help、Issue、プルリクエスト、リリースノート、仕様書など）を、クエストとして15回で体験する本です。読むクエストは謎解き、書くクエストは会社の本物の仕事。クエストは GitHub のリポジトリで解きます。",
+    "topics": [
+      "github",
+      "オープンソース",
+      "ドキュメント",
+      "英語"
+    ],
+    "chapters": 3
   }
 ]
