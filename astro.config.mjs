@@ -7,6 +7,8 @@ import starlightSidebarTopics from 'starlight-sidebar-topics';
 import books from './src/data/books.json' with { type: 'json' };
 import { PREVIEW_PATH } from './src/data/preview.ts';
 import site from './src/data/site.json' with { type: 'json' };
+import { satteri } from '@astrojs/markdown-satteri';
+import externalLinks from './src/plugins/external-links.mjs';
 
 // GitHub Pages に独自ドメインで公開する（ドメインは Settings → Pages の Custom domain で設定）
 // 公開前の本（books.json の published が false）のページと、確認用の一覧ページは、サイトマップに載せない
@@ -16,6 +18,10 @@ const hidden = [...books.filter((book) => !book.published).map((book) => book.sl
 
 export default defineConfig({
   site: site.url,
+  markdown: {
+    // 本文の外部リンクは新しいタブで開く（Astro 7 の Markdown 処理 Sätteri の hast プラグイン）
+    processor: satteri({ hastPlugins: [externalLinks({ site: site.url })] }),
+  },
   integrations: [
     // 本文の ```mermaid のコードブロックを図として表示する（Starlight より前に置く）
     // ライト・ダークの切り替えに合わせて、図の配色も切り替える

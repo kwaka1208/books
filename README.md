@@ -48,6 +48,7 @@ src/styles/custom.css          # 文字サイズの段階など、サイト全�
 src/assets/images/             # 本文の画像（章から相対パスで参照する）
 src/components/                # 表紙（CoverArt）・表紙ページ・本の一覧・左メニュー（章ごとに開け閉め）の部品
 src/utils/chapters.ts          # 章見出しのページで、節を章ごとにまとめる（「章と節に分ける」を参照）
+src/plugins/external-links.mjs # 本文の外部リンクを新しいタブで開く（astro.config.mjs の markdown で使う）
 ```
 
 原稿はこのリポジトリの `src/content/docs/<本>/` を直接編集します。
